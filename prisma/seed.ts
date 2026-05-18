@@ -21,7 +21,7 @@ const userData: Prisma.UserCreateInput[] = [
         {
           title: "Go to gym",
           description: "Pack your stuff and go home",
-          dueDate: new Date("2026-6-15T10:20:30"),
+          dueDate: new Date("2026-6-15"),
         },
       ],
     },
@@ -35,3 +35,11 @@ const userData: Prisma.UserCreateInput[] = [
     },
   },
 ];
+
+async function main() {
+  for (const u of userData) {
+    await prisma.user.create({ data: u });
+  }
+}
+
+main().then(() => prisma.$disconnect());

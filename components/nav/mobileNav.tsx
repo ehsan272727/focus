@@ -2,23 +2,33 @@
 
 import { Apple, ClipboardList, House } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 type NavItemTypes = "overview" | "task" | "habit";
 
-export function MobileNav() {
-  const [selected, setSelected] = useState<NavItemTypes>("overview");
+interface Props {
+  selected: NavItemTypes;
+  changeNav: (selected: NavItemTypes) => void;
+}
+
+export function MobileNav({ selected, changeNav }: Props) {
+  const router = useRouter();
   const ICON_COLOR = "#8a0194";
 
-  function handleSelect(name: NavItemTypes) {
-    setSelected(name);
+  function handleSelect(name: NavItemTypes, link: "/" | "/tasks" | "habits") {
+    router.push(link);
+    changeNav(name);
   }
 
   return (
-    <nav className="absolute w-full px-2.5 py-1 bottom-1.5 border-t border-gray-300">
+    <nav className="md:hidden absolute w-full px-2.5 py-1 bottom-1.5 border-t border-gray-300">
       <ul className="flex gap-4 justify-between">
-        <li onClick={() => handleSelect("overview")}>
-          <Link href="/" className="flex flex-col items-center gap-1">
+        <li onClick={() => handleSelect("overview", "/")}>
+          <Link
+            href="/"
+            onClick={(e) => e.preventDefault()}
+            className="flex flex-col items-center gap-1"
+          >
             {selected === "overview" ? (
               <House fill={ICON_COLOR} color={ICON_COLOR} />
             ) : (
@@ -31,8 +41,12 @@ export function MobileNav() {
             </span>
           </Link>
         </li>
-        <li onClick={() => handleSelect("task")}>
-          <Link href="/" className="flex flex-col items-center gap-1">
+        <li onClick={() => handleSelect("task", "/tasks")} className="-ml-3">
+          <Link
+            href="/tasks"
+            onClick={(e) => e.preventDefault()}
+            className="flex flex-col items-center gap-1"
+          >
             {selected === "task" ? (
               <ClipboardList fill={ICON_COLOR} color={ICON_COLOR} />
             ) : (
@@ -45,8 +59,12 @@ export function MobileNav() {
             </span>
           </Link>
         </li>
-        <li onClick={() => handleSelect("habit")}>
-          <Link href="/" className="flex flex-col items-center gap-1">
+        <li onClick={() => handleSelect("habit", "/habits")}>
+          <Link
+            href="/habits"
+            onClick={(e) => e.preventDefault()}
+            className="flex flex-col items-center gap-1"
+          >
             {selected === "habit" ? (
               <Apple fill={ICON_COLOR} color={ICON_COLOR} />
             ) : (

@@ -1,5 +1,5 @@
-import { MobileNav } from "@/components";
 import "./globals.css";
+import { Navbar } from "@/components/nav/nav";
 
 export default function RootLayout({
   children,
@@ -8,9 +8,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="h-svh">
+      <body className="h-svh flex">
+        <Navbar />
         <main>{children}</main>
-        <MobileNav />
       </body>
     </html>
   );

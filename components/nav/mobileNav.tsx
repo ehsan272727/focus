@@ -15,7 +15,7 @@ export function MobileNav({ selected, changeNav }: Props) {
   const router = useRouter();
   const ICON_COLOR = "#8a0194";
 
-  function handleSelect(name: NavItemTypes, link: "/" | "/tasks" | "habits") {
+  function handleSelect(name: NavItemTypes, link: "/" | "/tasks" | "/habits") {
     router.push(link);
     changeNav(name);
   }

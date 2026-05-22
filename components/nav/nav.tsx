@@ -15,7 +15,7 @@ export function Navbar() {
 
   return (
     <>
-      <div className="hidden md:block px-2 w-1/5 mr-auto border-r border-gray-300">
+      <div className="hidden md:block px-2 w-1/5 border-r border-gray-300">
         <DesktopNav selected={selected} changeNav={handleNav} />
       </div>
 

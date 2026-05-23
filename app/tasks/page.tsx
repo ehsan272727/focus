@@ -1,3 +1,4 @@
+import { TaskItem } from "@/components/task/taskItem";
 import prisma from "@/lib/prisma";
 
 export default async function Tasks() {
@@ -5,11 +6,15 @@ export default async function Tasks() {
 
   return (
     <div>
-      <h1>Tasks</h1>
+      <h1 className="font-bold mb-3">Tasks</h1>
       <div>
         <ol>
           {tasks.map((task) => {
-            return <li key={task.id}>Title: {task.title}</li>;
+            return (
+              <li key={task.id}>
+                <TaskItem task={task} />
+              </li>
+            );
           })}
         </ol>
       </div>

@@ -30,9 +30,11 @@ export function TaskItem({ task }: Props) {
   const toggleComplete = async () => {
     "use server";
 
+    const completedAt = task.completed ? null : new Date();
+
     await prisma.task.update({
       where: { id: task.id },
-      data: { ...task, completed: !task.completed },
+      data: { ...task, completedAt, completed: !task.completed },
     });
 
     revalidatePath("/tasks");
@@ -46,13 +48,21 @@ export function TaskItem({ task }: Props) {
       >
         {task.completed && <Check size={20} color="#ffffff" />}
       </button>
-      <div
-        className={`flex flex-col gap-1 ${task.completed ? "line-through" : ""}`}
-      >
-        <div className="font-bold">{task.title}</div>
-        {task.dueDate && (
+      <div className="flex flex-col gap-1">
+        <div className={`font-bold ${task.completed ? "line-through" : ""}`}>
+          {task.title}
+        </div>
+        {task.dueDate && !task.completed && (
           <div className="text-sm text-gray-600">
             {formatTime(task.dueDate)}
+          </div>
+        )}
+        {task.completed && task.completedAt && (
+          <div className="flex flex-col text-gray-600">
+            <div className="text-xs">completed at</div>
+            <div className="text-xs md:text-md">
+              {formatTime(task.completedAt)}
+            </div>
           </div>
         )}
       </div>

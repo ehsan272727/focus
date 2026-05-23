@@ -43,6 +43,7 @@ export type TaskMinAggregateOutputType = {
   description: string | null
   createdAt: Date | null
   dueDate: Date | null
+  completedAt: Date | null
   completed: boolean | null
 }
 
@@ -53,6 +54,7 @@ export type TaskMaxAggregateOutputType = {
   description: string | null
   createdAt: Date | null
   dueDate: Date | null
+  completedAt: Date | null
   completed: boolean | null
 }
 
@@ -63,6 +65,7 @@ export type TaskCountAggregateOutputType = {
   description: number
   createdAt: number
   dueDate: number
+  completedAt: number
   completed: number
   _all: number
 }
@@ -85,6 +88,7 @@ export type TaskMinAggregateInputType = {
   description?: true
   createdAt?: true
   dueDate?: true
+  completedAt?: true
   completed?: true
 }
 
@@ -95,6 +99,7 @@ export type TaskMaxAggregateInputType = {
   description?: true
   createdAt?: true
   dueDate?: true
+  completedAt?: true
   completed?: true
 }
 
@@ -105,6 +110,7 @@ export type TaskCountAggregateInputType = {
   description?: true
   createdAt?: true
   dueDate?: true
+  completedAt?: true
   completed?: true
   _all?: true
 }
@@ -202,6 +208,7 @@ export type TaskGroupByOutputType = {
   description: string | null
   createdAt: Date | null
   dueDate: Date | null
+  completedAt: Date | null
   completed: boolean
   _count: TaskCountAggregateOutputType | null
   _avg: TaskAvgAggregateOutputType | null
@@ -235,6 +242,7 @@ export type TaskWhereInput = {
   description?: Prisma.StringNullableFilter<"Task"> | string | null
   createdAt?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
   dueDate?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
+  completedAt?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
   completed?: Prisma.BoolFilter<"Task"> | boolean
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
@@ -246,6 +254,7 @@ export type TaskOrderByWithRelationInput = {
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
   dueDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   completed?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
 }
@@ -260,6 +269,7 @@ export type TaskWhereUniqueInput = Prisma.AtLeast<{
   description?: Prisma.StringNullableFilter<"Task"> | string | null
   createdAt?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
   dueDate?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
+  completedAt?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
   completed?: Prisma.BoolFilter<"Task"> | boolean
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }, "id">
@@ -271,6 +281,7 @@ export type TaskOrderByWithAggregationInput = {
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
   dueDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   completed?: Prisma.SortOrder
   _count?: Prisma.TaskCountOrderByAggregateInput
   _avg?: Prisma.TaskAvgOrderByAggregateInput
@@ -289,6 +300,7 @@ export type TaskScalarWhereWithAggregatesInput = {
   description?: Prisma.StringNullableWithAggregatesFilter<"Task"> | string | null
   createdAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Task"> | Date | string | null
   dueDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Task"> | Date | string | null
+  completedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Task"> | Date | string | null
   completed?: Prisma.BoolWithAggregatesFilter<"Task"> | boolean
 }
 
@@ -297,6 +309,7 @@ export type TaskCreateInput = {
   description?: string | null
   createdAt?: Date | string | null
   dueDate?: Date | string | null
+  completedAt?: Date | string | null
   completed?: boolean
   user: Prisma.UserCreateNestedOneWithoutTasksInput
 }
@@ -308,6 +321,7 @@ export type TaskUncheckedCreateInput = {
   description?: string | null
   createdAt?: Date | string | null
   dueDate?: Date | string | null
+  completedAt?: Date | string | null
   completed?: boolean
 }
 
@@ -316,6 +330,7 @@ export type TaskUpdateInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   user?: Prisma.UserUpdateOneRequiredWithoutTasksNestedInput
 }
@@ -327,6 +342,7 @@ export type TaskUncheckedUpdateInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completed?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
@@ -337,6 +353,7 @@ export type TaskCreateManyInput = {
   description?: string | null
   createdAt?: Date | string | null
   dueDate?: Date | string | null
+  completedAt?: Date | string | null
   completed?: boolean
 }
 
@@ -345,6 +362,7 @@ export type TaskUpdateManyMutationInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completed?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
@@ -355,6 +373,7 @@ export type TaskUncheckedUpdateManyInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completed?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
@@ -375,6 +394,7 @@ export type TaskCountOrderByAggregateInput = {
   description?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   dueDate?: Prisma.SortOrder
+  completedAt?: Prisma.SortOrder
   completed?: Prisma.SortOrder
 }
 
@@ -390,6 +410,7 @@ export type TaskMaxOrderByAggregateInput = {
   description?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   dueDate?: Prisma.SortOrder
+  completedAt?: Prisma.SortOrder
   completed?: Prisma.SortOrder
 }
 
@@ -400,6 +421,7 @@ export type TaskMinOrderByAggregateInput = {
   description?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   dueDate?: Prisma.SortOrder
+  completedAt?: Prisma.SortOrder
   completed?: Prisma.SortOrder
 }
 
@@ -463,6 +485,7 @@ export type TaskCreateWithoutUserInput = {
   description?: string | null
   createdAt?: Date | string | null
   dueDate?: Date | string | null
+  completedAt?: Date | string | null
   completed?: boolean
 }
 
@@ -472,6 +495,7 @@ export type TaskUncheckedCreateWithoutUserInput = {
   description?: string | null
   createdAt?: Date | string | null
   dueDate?: Date | string | null
+  completedAt?: Date | string | null
   completed?: boolean
 }
 
@@ -511,6 +535,7 @@ export type TaskScalarWhereInput = {
   description?: Prisma.StringNullableFilter<"Task"> | string | null
   createdAt?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
   dueDate?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
+  completedAt?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
   completed?: Prisma.BoolFilter<"Task"> | boolean
 }
 
@@ -520,6 +545,7 @@ export type TaskCreateManyUserInput = {
   description?: string | null
   createdAt?: Date | string | null
   dueDate?: Date | string | null
+  completedAt?: Date | string | null
   completed?: boolean
 }
 
@@ -528,6 +554,7 @@ export type TaskUpdateWithoutUserInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completed?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
@@ -537,6 +564,7 @@ export type TaskUncheckedUpdateWithoutUserInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completed?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
@@ -546,6 +574,7 @@ export type TaskUncheckedUpdateManyWithoutUserInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completed?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
@@ -558,6 +587,7 @@ export type TaskSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   description?: boolean
   createdAt?: boolean
   dueDate?: boolean
+  completedAt?: boolean
   completed?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["task"]>
@@ -569,6 +599,7 @@ export type TaskSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   description?: boolean
   createdAt?: boolean
   dueDate?: boolean
+  completedAt?: boolean
   completed?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["task"]>
@@ -580,6 +611,7 @@ export type TaskSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   description?: boolean
   createdAt?: boolean
   dueDate?: boolean
+  completedAt?: boolean
   completed?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["task"]>
@@ -591,10 +623,11 @@ export type TaskSelectScalar = {
   description?: boolean
   createdAt?: boolean
   dueDate?: boolean
+  completedAt?: boolean
   completed?: boolean
 }
 
-export type TaskOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "title" | "description" | "createdAt" | "dueDate" | "completed", ExtArgs["result"]["task"]>
+export type TaskOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "title" | "description" | "createdAt" | "dueDate" | "completedAt" | "completed", ExtArgs["result"]["task"]>
 export type TaskInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -617,6 +650,7 @@ export type $TaskPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     description: string | null
     createdAt: Date | null
     dueDate: Date | null
+    completedAt: Date | null
     completed: boolean
   }, ExtArgs["result"]["task"]>
   composites: {}
@@ -1048,6 +1082,7 @@ export interface TaskFieldRefs {
   readonly description: Prisma.FieldRef<"Task", 'String'>
   readonly createdAt: Prisma.FieldRef<"Task", 'DateTime'>
   readonly dueDate: Prisma.FieldRef<"Task", 'DateTime'>
+  readonly completedAt: Prisma.FieldRef<"Task", 'DateTime'>
   readonly completed: Prisma.FieldRef<"Task", 'Boolean'>
 }
     

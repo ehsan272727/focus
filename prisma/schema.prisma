@@ -30,6 +30,7 @@ model Task {
   description String?
   createdAt DateTime? @default(now())
   dueDate DateTime?
+  completedAt DateTime?
   completed Boolean @default(false)
 }
 

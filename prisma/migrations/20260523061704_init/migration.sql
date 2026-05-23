@@ -17,6 +17,7 @@ CREATE TABLE "Task" (
     "description" TEXT,
     "createdAt" TIMESTAMP(3) DEFAULT CURRENT_TIMESTAMP,
     "dueDate" TIMESTAMP(3),
+    "completedAt" TIMESTAMP(3),
     "completed" BOOLEAN NOT NULL DEFAULT false,
 
     CONSTRAINT "Task_pkey" PRIMARY KEY ("id")

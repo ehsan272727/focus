@@ -18,8 +18,17 @@ model User {
   email String @unique
   password String 
   createdAt DateTime? @default(now())
+  sessions Session[]
   tasks Task[] 
   habits Habit[] 
+}
+
+model Session {
+  id           String   @id @default(uuid())
+  sessionToken String   @unique
+  userId       Int
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id])
 }
 
 model Task {

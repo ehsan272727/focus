@@ -94,11 +94,7 @@ export function DesktopNav({ selected, changeNav }: Props) {
             onClick={(e) => e.preventDefault()}
             className="flex gap-3"
           >
-            {selected === "sign-in" ? (
-              <LogIn fill={ICON_COLOR} color={ICON_COLOR} />
-            ) : (
-              <LogIn />
-            )}
+            {selected === "sign-in" ? <LogIn color={ICON_COLOR} /> : <LogIn />}
             <span
               className={`${selected === "sign-in" ? "text-fuchsia-800" : ""}`}
             >

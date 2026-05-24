@@ -1,10 +1,9 @@
 "use client";
 
-import { Apple, ClipboardList, House } from "lucide-react";
+import { Apple, ClipboardList, House, LogIn } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-
-type NavItemTypes = "overview" | "task" | "habit";
+import { NavItemTypes, NavLinkTypes } from "./types";
 
 interface Props {
   selected: NavItemTypes;
@@ -15,7 +14,7 @@ export function MobileNav({ selected, changeNav }: Props) {
   const router = useRouter();
   const ICON_COLOR = "#8a0194";
 
-  function handleSelect(name: NavItemTypes, link: "/" | "/tasks" | "/habits") {
+  function handleSelect(name: NavItemTypes, link: NavLinkTypes) {
     router.push(link);
     changeNav(name);
   }
@@ -74,6 +73,24 @@ export function MobileNav({ selected, changeNav }: Props) {
               className={`${selected === "habit" ? "text-fuchsia-800" : ""}`}
             >
               Habits
+            </span>
+          </Link>
+        </li>
+        <li onClick={() => handleSelect("sign-in", "/sign-in")}>
+          <Link
+            href="/sign-in"
+            onClick={(e) => e.preventDefault()}
+            className="flex flex-col items-center gap-1"
+          >
+            {selected === "sign-in" ? (
+              <LogIn fill={ICON_COLOR} color={ICON_COLOR} />
+            ) : (
+              <LogIn />
+            )}
+            <span
+              className={`${selected === "sign-in" ? "text-fuchsia-800" : ""}`}
+            >
+              Sign in
             </span>
           </Link>
         </li>

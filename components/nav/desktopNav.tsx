@@ -12,6 +12,7 @@ interface Props {
 
 export function DesktopNav({ selected, changeNav }: Props) {
   const router = useRouter();
+
   const ICON_COLOR = "#8a0194";
 
   function handleSelect(name: NavItemTypes, link: NavLinkTypes) {

@@ -3,11 +3,12 @@
 import { useState } from "react";
 import { DesktopNav } from "./desktopNav";
 import { MobileNav } from "./mobileNav";
-
-type NavItemTypes = "overview" | "task" | "habit";
+import { NavItemTypes } from "./types";
+import { auth } from "@/lib/auth";
 
 export function Navbar() {
   const [selected, setSelected] = useState<NavItemTypes>("overview");
+  const session = await auth();
 
   function handleNav(name: NavItemTypes) {
     setSelected(name);

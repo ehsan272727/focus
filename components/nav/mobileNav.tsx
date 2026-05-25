@@ -12,6 +12,8 @@ interface Props {
 
 export function MobileNav({ selected, changeNav }: Props) {
   const router = useRouter();
+  const session = await auth();
+
   const ICON_COLOR = "#8a0194";
 
   function handleSelect(name: NavItemTypes, link: NavLinkTypes) {

@@ -4,13 +4,15 @@ import { Apple, ClipboardList, House, LogIn } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { NavItemTypes, NavLinkTypes } from "./types";
+import { Session } from "next-auth";
 
 interface Props {
   selected: NavItemTypes;
   changeNav: (selected: NavItemTypes) => void;
+  session: Session | null;
 }
 
-export function DesktopNav({ selected, changeNav }: Props) {
+export function DesktopNav({ session, selected, changeNav }: Props) {
   const router = useRouter();
 
   const ICON_COLOR = "#8a0194";
@@ -86,23 +88,36 @@ export function DesktopNav({ selected, changeNav }: Props) {
             </span>
           </Link>
         </li>
-        <li
-          onClick={() => handleSelect("sign-in", "/sign-in")}
-          className={`px-2 py-2.5 rounded-lg ${selected === "habit" ? "bg-purple-100" : ""}`}
-        >
-          <Link
-            href="/sign-in"
-            onClick={(e) => e.preventDefault()}
-            className="flex gap-3"
+        {!session && (
+          <li
+            onClick={() => handleSelect("sign-in", "/sign-in")}
+            className="px-2 py-2.5 rounded-lg"
           >
-            {selected === "sign-in" ? <LogIn color={ICON_COLOR} /> : <LogIn />}
-            <span
-              className={`${selected === "sign-in" ? "text-fuchsia-800" : ""}`}
+            <Link
+              href="/sign-in"
+              onClick={(e) => e.preventDefault()}
+              className="flex gap-3"
             >
+              <LogIn />
               Sign in
-            </span>
-          </Link>
-        </li>
+            </Link>
+          </li>
+        )}
+        {session && (
+          <li
+            onClick={() => handleSelect("profile", "/profile")}
+            className="px-2 py-2.5 rounded-lg"
+          >
+            <Link
+              href="/profile"
+              onClick={(e) => e.preventDefault()}
+              className="flex gap-3"
+            >
+              <LogIn />
+              {session.user?.name}
+            </Link>
+          </li>
+        )}
       </ul>
     </nav>
   );

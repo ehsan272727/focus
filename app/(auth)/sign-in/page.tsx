@@ -1,11 +1,8 @@
 "use client";
 
-import { auth } from "@/lib/auth";
 import Link from "next/link";
 
 export default function SignIn() {
-  const session = await auth();
-
   function signIn() {}
 
   return (

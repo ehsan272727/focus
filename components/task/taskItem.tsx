@@ -1,7 +1,6 @@
 import { Task } from "@/prisma/generated/client";
-import prisma from "@/lib/prisma";
-import { revalidatePath } from "next/cache";
 import { Check } from "lucide-react";
+import { toggleTaskComplete } from "./toggleComplete";
 
 const MONTHS = [
   "January",
@@ -27,17 +26,8 @@ export function TaskItem({ task }: Props) {
     return `${date.getDate()} ${MONTHS[date.getMonth()]} ${date.getFullYear()}`;
   };
 
-  const toggleComplete = async () => {
-    "use server";
-
-    const completedAt = task.completed ? null : new Date();
-
-    await prisma.task.update({
-      where: { id: task.id },
-      data: { ...task, completedAt, completed: !task.completed },
-    });
-
-    revalidatePath("/tasks");
+  const toggleComplete = () => {
+    toggleTaskComplete(task);
   };
 
   return (

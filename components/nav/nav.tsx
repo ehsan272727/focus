@@ -4,11 +4,11 @@ import { useState } from "react";
 import { DesktopNav } from "./desktopNav";
 import { MobileNav } from "./mobileNav";
 import { NavItemTypes } from "./types";
-import { Session } from "next-auth";
+import { useSession } from "next-auth/react";
 
 export function Navbar() {
   const [selected, setSelected] = useState<NavItemTypes>("overview");
-  const [session, setSession] = useState<Session | null>(null);
+  const { data: session, status } = useSession();
 
   function handleNav(name: NavItemTypes) {
     setSelected(name);

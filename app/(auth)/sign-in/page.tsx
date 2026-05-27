@@ -1,22 +1,29 @@
-"use client";
-
 import { GithubButton } from "@/components";
+import { signIn } from "@/lib/auth";
 import Link from "next/link";
 
 export default function SignIn() {
-  function signIn() {}
+  async function signInHandler(formData: FormData) {
+    "use server";
+
+    await signIn("credentials", {
+      ...Object.fromEntries(formData),
+      redirectTo: "/",
+    });
+  }
 
   return (
     <div className="flex justify-center items-center">
       <div className="p-3 flex flex-col items-center gap-4 rounded-md border border-gray-400">
         <GithubButton />
-        <form onSubmit={signIn}>
+        <form action={signInHandler}>
           <div className="flex flex-col gap-4">
             <div className="flex flex-col">
               <label htmlFor="email">Email</label>
               <input
                 type="email"
                 id="email"
+                name="email"
                 className="px-2 py-1 border border-gray-600 rounded-md"
               />
             </div>
@@ -25,6 +32,7 @@ export default function SignIn() {
               <input
                 type="password"
                 id="password"
+                name="password"
                 className="px-2 py-1 border border-gray-600 rounded-md"
               />
             </div>

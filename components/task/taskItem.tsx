@@ -1,3 +1,5 @@
+"use client";
+
 import { Task } from "@/prisma/generated/client";
 import { Check } from "lucide-react";
 import { toggleTaskComplete } from "./toggleComplete";

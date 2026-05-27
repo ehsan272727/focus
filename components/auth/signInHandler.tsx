@@ -2,5 +2,5 @@
 import { signIn } from "@/lib/auth";
 
 export async function signInHandler() {
-  await signIn("github");
+  await signIn("github", { redirectTo: "/" });
 }

@@ -24,7 +24,7 @@ export function MobileNav({ session, selected, changeNav }: Props) {
 
   return (
     <nav className="md:hidden absolute w-full px-2.5 py-1 bottom-1.5 border-t border-gray-300">
-      <ul className="flex gap-4 justify-between">
+      <ul className="flex gap-4 justify-between items-center">
         <li onClick={() => handleSelect("overview", "/")}>
           <Link
             href="/"
@@ -92,11 +92,14 @@ export function MobileNav({ session, selected, changeNav }: Props) {
           </li>
         )}
         {session && (
-          <li onClick={() => handleSelect("profile", "/profile")}>
+          <li
+            className="flex flex-col items-center"
+            onClick={() => handleSelect("profile", "/profile")}
+          >
+            <User />
             <Link href="/" onClick={(e) => e.preventDefault()}>
               {session.user?.name}
             </Link>
-            <User />
           </li>
         )}
       </ul>

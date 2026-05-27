@@ -9,10 +9,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="container h-svh flex">
+      <body className="container h-svh md:flex">
         <SessionProvider>
           <Navbar />
-          <main className="p-2">{children}</main>
+          <main className="w-full p-2">{children}</main>
         </SessionProvider>
       </body>
     </html>

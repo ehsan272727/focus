@@ -42,13 +42,13 @@ export const { auth, handlers, signIn } = NextAuth({
 
         return {
           id: user.id,
-          name: user.name,
           email: user.email,
+          name: user.name,
         };
       },
     }),
   ],
   session: {
-    strategy: "database",
+    strategy: "jwt",
   },
 });

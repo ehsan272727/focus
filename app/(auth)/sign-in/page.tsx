@@ -2,7 +2,7 @@
 import { GithubButton } from "@/components";
 import Link from "next/link";
 import { useState } from "react";
-import { signInHandler } from "./handleSignIn";
+import { signInHandler } from "./action";
 
 export default function SignIn() {
   const [error, setError] = useState<string | null>(null);
@@ -41,7 +41,6 @@ export default function SignIn() {
                 className="px-2 py-1 border border-gray-600 rounded-md"
               />
             </div>
-
             <button className="py-2 text-white rounded-md bg-sky-600">
               Sign in
             </button>

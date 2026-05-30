@@ -1,39 +1,21 @@
+"use client";
 import Link from "next/link";
-import bcrypt from "bcrypt";
-import { prisma } from "@/lib/prisma";
-import { redirect } from "next/navigation";
+import { errorType, signUpHandler } from "./action";
+import { useState } from "react";
 
 export default function SignUp() {
-  async function signUpHandler(formData: FormData) {
-    "use server";
+  const [error, setError] = useState<errorType | string | null>(null);
 
-    const name = formData.get("name") as string;
-    const email = formData.get("email") as string;
-    const password = formData.get("password") as string;
+  async function handleSubmit(formData: FormData) {
+    const result: errorType | string | null = await signUpHandler(formData);
 
-    const hashedPass = await bcrypt.hash(password, 10);
-    try {
-      await prisma.user.create({
-        data: {
-          name,
-          email,
-          password: hashedPass,
-        },
-      });
-    } catch (error) {
-      if (error.code === "P2002") {
-        throw new Error("Email already exists");
-      }
-
-      throw error;
-    }
-    redirect("/");
+    setError(result);
   }
 
   return (
     <div className="flex justify-center items-center">
       <div className="p-3 flex flex-col items-center gap-4 rounded-md border border-gray-400">
-        <form action={signUpHandler}>
+        <form action={handleSubmit}>
           <div className="flex flex-col gap-4">
             <div className="flex flex-col">
               <label htmlFor="name">Name</label>
@@ -41,6 +23,7 @@ export default function SignUp() {
                 type="name"
                 id="name"
                 name="name"
+                required
                 className="px-2 py-1 border border-gray-600 rounded-md"
               />
             </div>
@@ -57,14 +40,28 @@ export default function SignUp() {
               <label htmlFor="email">Password</label>
               <input
                 type="password"
-                id="password"
+                id="confirmpassword"
                 name="password"
+                className="px-2 py-1 border border-gray-600 rounded-md"
+              />
+            </div>
+            <div className="flex flex-col">
+              <label htmlFor="email">Confirm Password</label>
+              <input
+                type="password"
+                id="confirmpassword"
+                name="confirmpassword"
                 className="px-2 py-1 border border-gray-600 rounded-md"
               />
             </div>
             <button className="py-2 text-white rounded-md bg-sky-600">
               Sign up
             </button>
+            {typeof error === "string" && (
+              <div className="self-center font-medium text-sm text-red-600">
+                {error}
+              </div>
+            )}
           </div>
         </form>
         <div>

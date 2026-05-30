@@ -1,22 +1,23 @@
+"use client";
 import { GithubButton } from "@/components";
-import { signIn } from "@/lib/auth";
 import Link from "next/link";
+import { useState } from "react";
+import { signInHandler } from "./handleSignIn";
 
 export default function SignIn() {
-  async function signInHandler(formData: FormData) {
-    "use server";
+  const [error, setError] = useState<string | null>(null);
 
-    await signIn("credentials", {
-      ...Object.fromEntries(formData),
-      redirectTo: "/",
-    });
+  async function handleSubmit(formData: FormData) {
+    const result: string | null = await signInHandler(formData);
+
+    setError(result);
   }
 
   return (
     <div className="flex justify-center items-center">
       <div className="p-3 flex flex-col items-center gap-4 rounded-md border border-gray-400">
         <GithubButton />
-        <form action={signInHandler}>
+        <form action={handleSubmit}>
           <div className="flex flex-col gap-4">
             <div className="flex flex-col">
               <label htmlFor="email">Email</label>
@@ -24,6 +25,8 @@ export default function SignIn() {
                 type="email"
                 id="email"
                 name="email"
+                required
+                onChange={() => setError(null)}
                 className="px-2 py-1 border border-gray-600 rounded-md"
               />
             </div>
@@ -33,12 +36,20 @@ export default function SignIn() {
                 type="password"
                 id="password"
                 name="password"
+                required
+                onChange={() => setError(null)}
                 className="px-2 py-1 border border-gray-600 rounded-md"
               />
             </div>
+
             <button className="py-2 text-white rounded-md bg-sky-600">
               Sign in
             </button>
+            {error && (
+              <div className="self-center font-medium text-sm text-red-600">
+                {error}
+              </div>
+            )}
           </div>
         </form>
         <div>

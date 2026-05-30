@@ -37,7 +37,7 @@ export const { auth, handlers, signIn } = NextAuth({
         }
 
         if (!user || !isValid) {
-          throw new Error("Email or Password is wrong");
+          return null;
         }
 
         return {

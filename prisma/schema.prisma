@@ -13,7 +13,7 @@ datasource db {
 }
 
 model User {
-  id            String          @id @default(cuid())
+  id            Int          @id @default(autoincrement())
   name          String?
   email         String          @unique
   password      String
@@ -26,7 +26,7 @@ model User {
 }
 
 model Account {
-  userId            String
+  userId            Int
   type              String
   provider          String
   providerAccountId String
@@ -48,7 +48,7 @@ model Account {
 
 model Session {
   sessionToken String   @unique
-  userId       String
+  userId       Int
   expires      DateTime
   user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
  
@@ -67,7 +67,7 @@ model VerificationToken {
 model Task {
   id Int @id @default(autoincrement())
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-  userId String
+  userId Int
   title String
   description String?
   createdAt DateTime? @default(now())
@@ -80,7 +80,7 @@ model Habit {
   id Int @id @default(autoincrement())
   name String
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-  userId String 
+  userId Int 
   createdAt DateTime? @default(now())
   logs HabitLog[]
 }

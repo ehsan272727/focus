@@ -28,23 +28,25 @@ export type AggregateHabit = {
 
 export type HabitAvgAggregateOutputType = {
   id: number | null
+  userId: number | null
 }
 
 export type HabitSumAggregateOutputType = {
   id: number | null
+  userId: number | null
 }
 
 export type HabitMinAggregateOutputType = {
   id: number | null
   name: string | null
-  userId: string | null
+  userId: number | null
   createdAt: Date | null
 }
 
 export type HabitMaxAggregateOutputType = {
   id: number | null
   name: string | null
-  userId: string | null
+  userId: number | null
   createdAt: Date | null
 }
 
@@ -59,10 +61,12 @@ export type HabitCountAggregateOutputType = {
 
 export type HabitAvgAggregateInputType = {
   id?: true
+  userId?: true
 }
 
 export type HabitSumAggregateInputType = {
   id?: true
+  userId?: true
 }
 
 export type HabitMinAggregateInputType = {
@@ -176,7 +180,7 @@ export type HabitGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 export type HabitGroupByOutputType = {
   id: number
   name: string
-  userId: string
+  userId: number
   createdAt: Date | null
   _count: HabitCountAggregateOutputType | null
   _avg: HabitAvgAggregateOutputType | null
@@ -206,7 +210,7 @@ export type HabitWhereInput = {
   NOT?: Prisma.HabitWhereInput | Prisma.HabitWhereInput[]
   id?: Prisma.IntFilter<"Habit"> | number
   name?: Prisma.StringFilter<"Habit"> | string
-  userId?: Prisma.StringFilter<"Habit"> | string
+  userId?: Prisma.IntFilter<"Habit"> | number
   createdAt?: Prisma.DateTimeNullableFilter<"Habit"> | Date | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   logs?: Prisma.HabitLogListRelationFilter
@@ -227,7 +231,7 @@ export type HabitWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.HabitWhereInput[]
   NOT?: Prisma.HabitWhereInput | Prisma.HabitWhereInput[]
   name?: Prisma.StringFilter<"Habit"> | string
-  userId?: Prisma.StringFilter<"Habit"> | string
+  userId?: Prisma.IntFilter<"Habit"> | number
   createdAt?: Prisma.DateTimeNullableFilter<"Habit"> | Date | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   logs?: Prisma.HabitLogListRelationFilter
@@ -251,7 +255,7 @@ export type HabitScalarWhereWithAggregatesInput = {
   NOT?: Prisma.HabitScalarWhereWithAggregatesInput | Prisma.HabitScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Habit"> | number
   name?: Prisma.StringWithAggregatesFilter<"Habit"> | string
-  userId?: Prisma.StringWithAggregatesFilter<"Habit"> | string
+  userId?: Prisma.IntWithAggregatesFilter<"Habit"> | number
   createdAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Habit"> | Date | string | null
 }
 
@@ -265,7 +269,7 @@ export type HabitCreateInput = {
 export type HabitUncheckedCreateInput = {
   id?: number
   name: string
-  userId: string
+  userId: number
   createdAt?: Date | string | null
   logs?: Prisma.HabitLogUncheckedCreateNestedManyWithoutHabitInput
 }
@@ -280,7 +284,7 @@ export type HabitUpdateInput = {
 export type HabitUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   logs?: Prisma.HabitLogUncheckedUpdateManyWithoutHabitNestedInput
 }
@@ -288,7 +292,7 @@ export type HabitUncheckedUpdateInput = {
 export type HabitCreateManyInput = {
   id?: number
   name: string
-  userId: string
+  userId: number
   createdAt?: Date | string | null
 }
 
@@ -300,7 +304,7 @@ export type HabitUpdateManyMutationInput = {
 export type HabitUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
@@ -323,6 +327,7 @@ export type HabitCountOrderByAggregateInput = {
 
 export type HabitAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
 }
 
 export type HabitMaxOrderByAggregateInput = {
@@ -341,6 +346,7 @@ export type HabitMinOrderByAggregateInput = {
 
 export type HabitSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
 }
 
 export type HabitScalarRelationFilter = {
@@ -449,7 +455,7 @@ export type HabitScalarWhereInput = {
   NOT?: Prisma.HabitScalarWhereInput | Prisma.HabitScalarWhereInput[]
   id?: Prisma.IntFilter<"Habit"> | number
   name?: Prisma.StringFilter<"Habit"> | string
-  userId?: Prisma.StringFilter<"Habit"> | string
+  userId?: Prisma.IntFilter<"Habit"> | number
   createdAt?: Prisma.DateTimeNullableFilter<"Habit"> | Date | string | null
 }
 
@@ -462,7 +468,7 @@ export type HabitCreateWithoutLogsInput = {
 export type HabitUncheckedCreateWithoutLogsInput = {
   id?: number
   name: string
-  userId: string
+  userId: number
   createdAt?: Date | string | null
 }
 
@@ -491,7 +497,7 @@ export type HabitUpdateWithoutLogsInput = {
 export type HabitUncheckedUpdateWithoutLogsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
@@ -606,7 +612,7 @@ export type $HabitPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     name: string
-    userId: string
+    userId: number
     createdAt: Date | null
   }, ExtArgs["result"]["habit"]>
   composites: {}
@@ -1035,7 +1041,7 @@ export interface Prisma__HabitClient<T, Null = never, ExtArgs extends runtime.Ty
 export interface HabitFieldRefs {
   readonly id: Prisma.FieldRef<"Habit", 'Int'>
   readonly name: Prisma.FieldRef<"Habit", 'String'>
-  readonly userId: Prisma.FieldRef<"Habit", 'String'>
+  readonly userId: Prisma.FieldRef<"Habit", 'Int'>
   readonly createdAt: Prisma.FieldRef<"Habit", 'DateTime'>
 }
     

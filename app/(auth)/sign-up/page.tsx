@@ -65,7 +65,7 @@ export default function SignUp() {
     console.log(data);
     const result: errorType | string | null | undefined =
       await signUpHandler(data);
-    if (!error) {
+    if (!result) {
       redirect("/");
     }
     setError(result);

@@ -1,6 +1,6 @@
 "use client";
 
-import { Apple, ClipboardList, House, LogIn } from "lucide-react";
+import { Apple, ClipboardList, House, LogIn, User } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { NavItemTypes, NavLinkTypes } from "./types";
@@ -106,15 +106,15 @@ export function DesktopNav({ session, selected, changeNav }: Props) {
         {session && (
           <li
             onClick={() => handleSelect("profile", "/profile")}
-            className="px-2 py-2.5 rounded-lg"
+            className="px-2 py-2.5 rounded-lg font-bold bg-gray-100"
           >
             <Link
               href="/profile"
               onClick={(e) => e.preventDefault()}
               className="flex gap-3"
             >
-              <LogIn />
-              {session.user?.name}
+              <User />
+              {session.user?.name?.toUpperCase()}
             </Link>
           </li>
         )}

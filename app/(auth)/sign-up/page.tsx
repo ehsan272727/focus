@@ -5,6 +5,7 @@ import { useState } from "react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { redirect } from "next/navigation";
 
 interface errorType {
   name?: { errors: string[] };
@@ -64,7 +65,9 @@ export default function SignUp() {
     console.log(data);
     const result: errorType | string | null | undefined =
       await signUpHandler(data);
-
+    if (!error) {
+      redirect("/");
+    }
     setError(result);
   }
 

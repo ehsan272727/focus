@@ -4,6 +4,9 @@ import bcrypt from "bcrypt";
 import { prisma } from "@/lib/prisma";
 
 import { z } from "zod";
+import { signIn } from "@/lib/auth";
+import { AuthError } from "next-auth";
+import { redirect } from "next/navigation";
 
 type Inputs = {
   name: string;
@@ -57,4 +60,21 @@ export async function signUpHandler(data: Inputs) {
     }
     return "Unknown Error happened";
   }
+
+  try {
+    await signIn("credentials", {
+      email: data.email,
+      password: data.password,
+    });
+  } catch (error) {
+    if (error instanceof AuthError) {
+      if (error.type === "CredentialsSignin") {
+        return "Invalid email or password";
+      }
+    } else {
+      return "Unknown Error";
+    }
+  }
+
+  return null;
 }

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { NavItemTypes, NavLinkTypes } from "./types";
 import { Session } from "next-auth";
+import { truncate } from "@/lib/format";
 
 interface Props {
   selected: NavItemTypes;
@@ -91,14 +92,14 @@ export function MobileNav({ session, selected, changeNav }: Props) {
             </Link>
           </li>
         )}
-        {session && (
+        {session && session.user && (
           <li
-            className="flex flex-col items-center bg-gray-100"
+            className="flex flex-col items-center font-bold p-1 rounded-md bg-gray-100"
             onClick={() => handleSelect("profile", "/profile")}
           >
             <User />
             <Link href="/" onClick={(e) => e.preventDefault()}>
-              {session.user?.name?.toUpperCase()}
+              {truncate(session.user.name!.toUpperCase(), 6)}
             </Link>
           </li>
         )}

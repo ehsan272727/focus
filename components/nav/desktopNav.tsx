@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { NavItemTypes, NavLinkTypes } from "./types";
 import { Session } from "next-auth";
+import { truncate } from "@/lib/format";
 
 interface Props {
   selected: NavItemTypes;
@@ -103,7 +104,7 @@ export function DesktopNav({ session, selected, changeNav }: Props) {
             </Link>
           </li>
         )}
-        {session && (
+        {session && session.user && (
           <li
             onClick={() => handleSelect("profile", "/profile")}
             className="px-2 py-2.5 rounded-lg font-bold bg-gray-100"
@@ -114,7 +115,7 @@ export function DesktopNav({ session, selected, changeNav }: Props) {
               className="flex gap-3"
             >
               <User />
-              {session.user?.name?.toUpperCase()}
+              {truncate(session.user.name!.toUpperCase(), 10)}
             </Link>
           </li>
         )}

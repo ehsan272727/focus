@@ -1,5 +1,5 @@
 import { TaskItem } from "@/components/task/taskItem";
-import prisma from "@/lib/prisma";
+import { prisma } from "@/lib/prisma";
 
 export default async function Tasks() {
   const tasks = await prisma.task.findMany();

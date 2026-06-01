@@ -5,42 +5,42 @@ import { prisma } from "@/lib/prisma";
 
 import { z } from "zod";
 
-export type errorType =
-  | {
-      name?: { errors: string[] };
-      email?: { errors: string[] };
-      password?: { errors: string[] };
-      confirmPassword?: { errors: string[] };
-    }
-  | undefined;
+type Inputs = {
+  name: string;
+  email: string;
+  password: string;
+  confirmPassword: string;
+};
 
 const schema = z
   .object({
     name: z.string().min(1),
     email: z.email({ error: "Email is required in the correct format" }),
-    password: z.string({ error: "Password is required" }),
+    password: z
+      .string()
+      .min(8, "must be at least 8 characters")
+      .regex(/[A-Za-z]/, "must contain at least one letter")
+      .regex(/\d/, "must contain at least one number"),
     confirmPassword: z.string(),
   })
   .refine((data) => data.password === data.confirmPassword, {
     error: "Passwords don't match",
-    path: ["confirm"],
+    path: ["confirmPassword"],
   });
 
-export async function signUpHandler(formData: FormData) {
+export async function signUpHandler(data: Inputs) {
+  const { name, email, password, confirmPassword } = data;
+
   const validatedFields = schema.safeParse({
-    name: formData.get("name"),
-    email: formData.get("email"),
-    password: formData.get("password"),
-    confirmPassword: formData.get("confirmpassword"),
+    name,
+    email,
+    password,
+    confirmPassword,
   });
 
   if (!validatedFields.success) {
     return z.treeifyError(validatedFields.error).properties;
   }
-
-  const name = formData.get("name") as string;
-  const email = formData.get("email") as string;
-  const password = formData.get("password") as string;
 
   const hashedPass = await bcrypt.hash(password, 10);
   try {
@@ -57,6 +57,4 @@ export async function signUpHandler(formData: FormData) {
     }
     return "Unknown Error happened";
   }
-
-  return null;
 }

@@ -6,9 +6,12 @@ import { signInHandler } from "./action";
 
 export default function SignIn() {
   const [error, setError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
   async function handleSubmit(formData: FormData) {
+    setIsSubmitting(true);
     const result: string | null = await signInHandler(formData);
+    setIsSubmitting(false);
 
     setError(result);
   }
@@ -41,7 +44,10 @@ export default function SignIn() {
                 className="px-2 py-1 border border-gray-600 rounded-md"
               />
             </div>
-            <button className="py-2 text-white rounded-md bg-sky-600">
+            <button
+              disabled={isSubmitting}
+              className="py-2 text-white opacity-70 rounded-md bg-sky-600"
+            >
               Sign in
             </button>
             {error && (

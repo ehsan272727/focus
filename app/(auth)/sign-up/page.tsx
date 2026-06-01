@@ -142,7 +142,7 @@ export default function SignUp() {
             </div>
             <button
               disabled={isSubmitting}
-              className="py-2 text-white rounded-md bg-sky-600"
+              className="py-2 text-white opacity-70 rounded-md bg-sky-600"
             >
               Sign up
             </button>

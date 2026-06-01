@@ -6,6 +6,8 @@ import { prisma } from "@/lib/prisma";
 import { z } from "zod";
 import { signIn } from "@/lib/auth";
 import { AuthError } from "next-auth";
+import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
 
 type Inputs = {
   name: string;
@@ -64,6 +66,7 @@ export async function signUpHandler(data: Inputs) {
     await signIn("credentials", {
       email: data.email,
       password: data.password,
+      redirect: false,
     });
   } catch (error) {
     if (error instanceof AuthError) {
@@ -75,5 +78,6 @@ export async function signUpHandler(data: Inputs) {
     }
   }
 
-  return null;
+  revalidatePath("/");
+  redirect("/");
 }

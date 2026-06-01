@@ -2,12 +2,14 @@
 
 import { signIn } from "@/lib/auth";
 import { AuthError } from "next-auth";
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 
 export async function signInHandler(formData: FormData) {
   try {
     await signIn("credentials", {
       ...Object.fromEntries(formData),
-      redirectTo: "/",
+      redirect: false,
     });
   } catch (error) {
     // ✅ THIS is the correct way to handle it
@@ -19,5 +21,7 @@ export async function signInHandler(formData: FormData) {
       return "Unknown Error";
     }
   }
-  return null;
+
+  revalidatePath("/");
+  redirect("/");
 }

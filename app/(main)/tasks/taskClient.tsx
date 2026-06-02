@@ -1,3 +1,5 @@
+"use client";
+
 import { TaskItem } from "@/components/task/taskItem";
 import { Task } from "@/prisma/generated/client";
 import { Plus } from "lucide-react";

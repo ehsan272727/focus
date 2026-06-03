@@ -1,10 +1,12 @@
 "use client";
 
+import { NewTaskModal } from "@/components";
 import { TaskItem } from "@/components/task/taskItem";
 import { Task } from "@/prisma/generated/client";
 import { Plus } from "lucide-react";
 import { Session } from "next-auth";
 import Link from "next/link";
+import { useState } from "react";
 
 interface Props {
   tasks: Task[] | null;
@@ -12,11 +14,24 @@ interface Props {
 }
 
 export function TasksClient({ tasks, session }: Props) {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleOpen = () => {
+    setIsModalOpen(true);
+  };
+
+  const handleClose = () => {
+    setIsModalOpen(false);
+  };
+
   return (
     <div>
       <div className="flex gap-2 justify-between items-baseline">
         <h1 className="mb-3 p-1 border-gray-400 font-bold">Tasks</h1>
-        <button className="flex items-center justify-between px-2 py-1 text-white font-bold rounded-md bg-purple-700">
+        <button
+          onClick={handleOpen}
+          className="flex items-center justify-between px-2 py-1 text-white font-bold rounded-md bg-purple-700"
+        >
           <span>New</span>
           <Plus size={22} />
         </button>
@@ -33,6 +48,7 @@ export function TasksClient({ tasks, session }: Props) {
           to create and view tasks
         </div>
       )}
+      <NewTaskModal isOpen={isModalOpen} handleClose={handleClose} />
       <div>
         <ol>
           {tasks &&

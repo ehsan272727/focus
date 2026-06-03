@@ -22,7 +22,7 @@ export default function RootLayout({
     <html lang="en" className={roboto.variable}>
       <body className="container h-svh md:flex">
         <SessionProvider>
-          <AppRouterCacheProvider>
+          <AppRouterCacheProvider options={{ enableCssLayer: true }}>
             <ThemeProvider theme={theme}>
               <Navbar />
               <main className="w-full p-2">{children}</main>

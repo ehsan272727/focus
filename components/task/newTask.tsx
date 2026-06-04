@@ -110,15 +110,18 @@ export function NewTaskModal({ isOpen, onClose }: Props) {
           />
         </form>
       </DialogContent>
-      <DialogActions className="justify-center">
-        <Button onClick={handleClose} className="text-black border">
+      <DialogActions className="justify-start gap-1">
+        <Button
+          onClick={handleClose}
+          className="flex-1 max-w-52 text-black border"
+        >
           Cancel
         </Button>
         <Button
           type="submit"
           form="new-task-form"
           variant="contained"
-          className="bg-purple-700"
+          className="flex-1 max-w-52 bg-purple-700"
         >
           Add
         </Button>

@@ -77,7 +77,7 @@ export function NewTaskModal({ isOpen, onClose }: Props) {
           <CircleX />
         </button>
       </div>
-      <DialogContent>
+      <DialogContent className="flex-none mb-4">
         <form
           onSubmit={handleSubmit(onSubmit)}
           id="new-task-form"

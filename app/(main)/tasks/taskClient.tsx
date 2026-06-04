@@ -20,7 +20,7 @@ export function TasksClient({ tasks, session }: Props) {
     setIsModalOpen(true);
   };
 
-  const handleClose = () => {
+  const onClose = () => {
     setIsModalOpen(false);
   };
 
@@ -48,7 +48,7 @@ export function TasksClient({ tasks, session }: Props) {
           to create and view tasks
         </div>
       )}
-      <NewTaskModal isOpen={isModalOpen} handleClose={handleClose} />
+      <NewTaskModal isOpen={isModalOpen} onClose={onClose} />
       <div>
         <ol>
           {tasks &&

@@ -14,7 +14,7 @@ import { z } from "zod";
 
 interface Props {
   isOpen: boolean;
-  handleClose: () => void;
+  onClose: () => void;
 }
 
 const schema = z.object({
@@ -34,7 +34,7 @@ const Transition = forwardRef(function Transition(
   return <Slide direction="up" ref={ref} {...props} />;
 });
 
-export function NewTaskModal({ isOpen, handleClose }: Props) {
+export function NewTaskModal({ isOpen, onClose }: Props) {
   const {
     control,
     handleSubmit,
@@ -44,13 +44,19 @@ export function NewTaskModal({ isOpen, handleClose }: Props) {
     resolver: zodResolver(schema),
     defaultValues: {
       title: "",
+      description: "",
     },
   });
 
   function onSubmit(data: Inputs) {
     const { title, description, dueDate } = data;
 
-    console.log(title);
+    console.log(data);
+  }
+
+  function handleClose() {
+    reset();
+    onClose();
   }
 
   return (
@@ -72,7 +78,11 @@ export function NewTaskModal({ isOpen, handleClose }: Props) {
         </button>
       </div>
       <DialogContent>
-        <form onSubmit={handleSubmit(onSubmit)} id="new-task-form">
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          id="new-task-form"
+          className="flex flex-col gap-8 max-w-60"
+        >
           <Controller
             name="title"
             control={control}
@@ -83,6 +93,18 @@ export function NewTaskModal({ isOpen, handleClose }: Props) {
                 helperText={fieldState.error ? "Title is required" : ""}
                 variant="standard"
                 label="Tast Title *"
+              />
+            )}
+          />
+          <Controller
+            name="description"
+            control={control}
+            render={({ field }) => (
+              <TextField
+                {...field}
+                variant="standard"
+                label="Descripton"
+                multiline
               />
             )}
           />

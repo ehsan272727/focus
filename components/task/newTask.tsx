@@ -6,11 +6,15 @@ import DialogContent from "@mui/material/DialogContent";
 import DialogTitle from "@mui/material/DialogTitle";
 import Slide from "@mui/material/Slide";
 import TextField from "@mui/material/TextField";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import { DatePicker } from "@mui/x-date-pickers/DatePicker";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { TransitionProps } from "@mui/material/transitions";
 import { CircleX } from "lucide-react";
 import { forwardRef } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { z } from "zod";
+import { Dayjs } from "dayjs";
 
 interface Props {
   isOpen: boolean;
@@ -20,7 +24,7 @@ interface Props {
 const schema = z.object({
   title: z.string().min(1),
   description: z.string().optional(),
-  dueDate: z.date().optional(),
+  dueDate: z.custom<Dayjs>().nullable().optional(),
 });
 
 type Inputs = z.infer<typeof schema>;
@@ -45,13 +49,14 @@ export function NewTaskModal({ isOpen, onClose }: Props) {
     defaultValues: {
       title: "",
       description: "",
+      dueDate: null,
     },
   });
 
   function onSubmit(data: Inputs) {
-    const { title, description, dueDate } = data;
+    const { title, description, dueDate: date } = data;
 
-    console.log(data);
+    const dueDate = date ? date.toDate() : null;
   }
 
   function handleClose() {
@@ -81,7 +86,7 @@ export function NewTaskModal({ isOpen, onClose }: Props) {
         <form
           onSubmit={handleSubmit(onSubmit)}
           id="new-task-form"
-          className="flex flex-col gap-8 max-w-60"
+          className="flex flex-col gap-10 max-w-60"
         >
           <Controller
             name="title"
@@ -101,13 +106,23 @@ export function NewTaskModal({ isOpen, onClose }: Props) {
             control={control}
             render={({ field }) => (
               <TextField
-                {...field}
+                value={field.value}
+                onChange={(newValue) => field.onChange(newValue)}
                 variant="standard"
                 label="Descripton"
                 multiline
               />
             )}
           />
+          <LocalizationProvider dateAdapter={AdapterDayjs}>
+            <Controller
+              name="dueDate"
+              control={control}
+              render={({ field }) => (
+                <DatePicker {...field} label="Due Date" name="startDate" />
+              )}
+            />
+          </LocalizationProvider>
         </form>
       </DialogContent>
       <DialogActions className="justify-start gap-1">

@@ -7,6 +7,7 @@ import { Plus } from "lucide-react";
 import { Session } from "next-auth";
 import Link from "next/link";
 import { useState } from "react";
+import { addTask } from "./addTask";
 
 interface Props {
   tasks: Task[] | null;
@@ -48,7 +49,7 @@ export function TasksClient({ tasks, session }: Props) {
           to create and view tasks
         </div>
       )}
-      <NewTaskModal isOpen={isModalOpen} onClose={onClose} />
+      <NewTaskModal addTask={addTask} isOpen={isModalOpen} onClose={onClose} />
       <div>
         <ol>
           {tasks &&

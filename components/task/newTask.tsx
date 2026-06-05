@@ -16,9 +16,16 @@ import { useForm, Controller } from "react-hook-form";
 import { z } from "zod";
 import { Dayjs } from "dayjs";
 
+interface Data {
+  title: string;
+  description?: string;
+  dueDate: Date | null;
+}
+
 interface Props {
   isOpen: boolean;
   onClose: () => void;
+  addTask: (data: Data) => Promise<void>;
 }
 
 const schema = z.object({
@@ -38,7 +45,7 @@ const Transition = forwardRef(function Transition(
   return <Slide direction="up" ref={ref} {...props} />;
 });
 
-export function NewTaskModal({ isOpen, onClose }: Props) {
+export function NewTaskModal({ isOpen, onClose, addTask }: Props) {
   const {
     control,
     handleSubmit,
@@ -57,6 +64,8 @@ export function NewTaskModal({ isOpen, onClose }: Props) {
     const { title, description, dueDate: date } = data;
 
     const dueDate = date ? date.toDate() : null;
+    addTask({ title, description, dueDate });
+    handleClose();
   }
 
   function handleClose() {

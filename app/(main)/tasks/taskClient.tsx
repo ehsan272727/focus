@@ -29,7 +29,6 @@ export function TasksClient({ tasks, session }: Props) {
   };
 
   const handleEditForm = (task: Task) => {
-    console.log(task);
     setSelectedTask(task);
     handleOpen();
   };

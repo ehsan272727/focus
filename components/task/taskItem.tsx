@@ -1,7 +1,7 @@
 "use client";
 
 import { Task } from "@/prisma/generated/client";
-import { Check } from "lucide-react";
+import { Check, Pencil } from "lucide-react";
 import { toggleTaskComplete } from "./toggleComplete";
 
 const MONTHS = [
@@ -21,9 +21,10 @@ const MONTHS = [
 
 interface Props {
   task: Task;
+  openEditForm: (task: Task) => void;
 }
 
-export function TaskItem({ task }: Props) {
+export function TaskItem({ task, openEditForm }: Props) {
   const formatTime = (date: Date) => {
     return `${date.getDate()} ${MONTHS[date.getMonth()]} ${date.getFullYear()}`;
   };
@@ -58,6 +59,12 @@ export function TaskItem({ task }: Props) {
           </div>
         )}
       </div>
+      <button
+        onClick={() => openEditForm(task)}
+        className="ml-auto cursor-pointer"
+      >
+        <Pencil size={20} />
+      </button>
     </div>
   );
 }

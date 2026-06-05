@@ -1,6 +1,6 @@
 "use client";
 
-import { NewTaskModal } from "@/components";
+import { TaskFormModal } from "@/components";
 import { TaskItem } from "@/components/task/taskItem";
 import { Task } from "@/prisma/generated/client";
 import { Plus } from "lucide-react";
@@ -8,6 +8,7 @@ import { Session } from "next-auth";
 import Link from "next/link";
 import { useState } from "react";
 import { addTask } from "./addTask";
+import { updateTask } from "./updateTask";
 
 interface Props {
   tasks: Task[] | null;
@@ -15,6 +16,7 @@ interface Props {
 }
 
 export function TasksClient({ tasks, session }: Props) {
+  const [seletedTask, setSelectedTask] = useState<Task | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const handleOpen = () => {
@@ -23,6 +25,13 @@ export function TasksClient({ tasks, session }: Props) {
 
   const onClose = () => {
     setIsModalOpen(false);
+    setSelectedTask(null);
+  };
+
+  const handleEditForm = (task: Task) => {
+    console.log(task);
+    setSelectedTask(task);
+    handleOpen();
   };
 
   return (
@@ -49,7 +58,13 @@ export function TasksClient({ tasks, session }: Props) {
           to create and view tasks
         </div>
       )}
-      <NewTaskModal addTask={addTask} isOpen={isModalOpen} onClose={onClose} />
+      <TaskFormModal
+        isOpen={isModalOpen}
+        task={seletedTask}
+        onClose={onClose}
+        addTask={addTask}
+        updateTask={updateTask}
+      />
       <div>
         <ol className="flex flex-col gap-5">
           {tasks &&
@@ -59,7 +74,7 @@ export function TasksClient({ tasks, session }: Props) {
                   key={task.id}
                   className="py-3 px-2 rounded-lg border md:border-0  border-purple-700 "
                 >
-                  <TaskItem task={task} />
+                  <TaskItem task={task} openEditForm={handleEditForm} />
                 </li>
               );
             })}

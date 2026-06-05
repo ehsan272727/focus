@@ -11,11 +11,12 @@ import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { TransitionProps } from "@mui/material/transitions";
 import { CircleX } from "lucide-react";
-import { forwardRef } from "react";
+import { forwardRef, useEffect } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { z } from "zod";
-import { Dayjs } from "dayjs";
+import dayjs, { Dayjs } from "dayjs";
 import toast from "react-hot-toast";
+import { Task } from "@/prisma/generated/client";
 
 interface Data {
   title: string;
@@ -27,6 +28,8 @@ interface Props {
   isOpen: boolean;
   onClose: () => void;
   addTask: (data: Data) => Promise<void>;
+  updateTask: (task: Task, newData: Data) => Promise<void>;
+  task: Task | null;
 }
 
 const schema = z.object({
@@ -46,7 +49,13 @@ const Transition = forwardRef(function Transition(
   return <Slide direction="up" ref={ref} {...props} />;
 });
 
-export function NewTaskModal({ isOpen, onClose, addTask }: Props) {
+export function TaskFormModal({
+  isOpen,
+  onClose,
+  addTask,
+  updateTask,
+  task,
+}: Props) {
   const {
     control,
     handleSubmit,
@@ -54,20 +63,28 @@ export function NewTaskModal({ isOpen, onClose, addTask }: Props) {
     formState: { errors, isSubmitting },
   } = useForm<Inputs>({
     resolver: zodResolver(schema),
-    defaultValues: {
-      title: "",
-      description: "",
-      dueDate: null,
-    },
   });
+
+  useEffect(() => {
+    reset({
+      title: task?.title || "",
+      description: task?.description || "",
+      dueDate: task?.dueDate ? dayjs(task.dueDate) : null,
+    });
+  }, [task, reset]);
 
   function onSubmit(data: Inputs) {
     const { title, description, dueDate: date } = data;
 
     const dueDate = date ? date.toDate() : null;
     try {
-      addTask({ title, description, dueDate });
-      toast.success("Added Task");
+      if (task) {
+        updateTask(task, { title, description, dueDate });
+        toast.success("UPDATED Task");
+      } else {
+        addTask({ title, description, dueDate });
+        toast.success("ADDED Task");
+      }
     } catch (error) {
       toast.error("There was an error");
     }
@@ -91,7 +108,7 @@ export function NewTaskModal({ isOpen, onClose, addTask }: Props) {
     >
       <div className="flex items-center justify-between">
         <DialogTitle className="justify-between text-lg md:text-xl">
-          New Task
+          {task ? "Edit Task" : "New Task"}
         </DialogTitle>
         <button onClick={handleClose} className="h-fit p-5">
           <CircleX />
@@ -153,7 +170,7 @@ export function NewTaskModal({ isOpen, onClose, addTask }: Props) {
           variant="contained"
           className="flex-1 max-w-52 bg-purple-700"
         >
-          Add
+          {task ? "Save" : "Add"}
         </Button>
       </DialogActions>
     </Dialog>

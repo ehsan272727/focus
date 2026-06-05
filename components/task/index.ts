@@ -1,2 +1,2 @@
 export * from "./taskItem";
-export * from "./newTask";
+export * from "./taskFormModal";

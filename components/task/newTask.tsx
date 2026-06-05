@@ -15,6 +15,7 @@ import { forwardRef } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { z } from "zod";
 import { Dayjs } from "dayjs";
+import toast from "react-hot-toast";
 
 interface Data {
   title: string;
@@ -38,7 +39,7 @@ type Inputs = z.infer<typeof schema>;
 
 const Transition = forwardRef(function Transition(
   props: TransitionProps & {
-    children: React.ReactElement<any, any>;
+    children: React.ReactElement;
   },
   ref: React.Ref<unknown>,
 ) {
@@ -64,7 +65,12 @@ export function NewTaskModal({ isOpen, onClose, addTask }: Props) {
     const { title, description, dueDate: date } = data;
 
     const dueDate = date ? date.toDate() : null;
-    addTask({ title, description, dueDate });
+    try {
+      addTask({ title, description, dueDate });
+      toast.success("Added Task");
+    } catch (error) {
+      toast.error("There was an error");
+    }
     handleClose();
   }
 

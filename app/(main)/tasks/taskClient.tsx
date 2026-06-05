@@ -51,11 +51,14 @@ export function TasksClient({ tasks, session }: Props) {
       )}
       <NewTaskModal addTask={addTask} isOpen={isModalOpen} onClose={onClose} />
       <div>
-        <ol>
+        <ol className="flex flex-col gap-5">
           {tasks &&
             tasks.map((task) => {
               return (
-                <li key={task.id}>
+                <li
+                  key={task.id}
+                  className="py-3 px-2 rounded-lg border  md:border-0  border-purple-700 "
+                >
                   <TaskItem task={task} />
                 </li>
               );

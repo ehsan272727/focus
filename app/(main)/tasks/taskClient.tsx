@@ -9,15 +9,20 @@ import Link from "next/link";
 import { useState } from "react";
 import { addTask } from "./addTask";
 import { updateTask } from "./updateTask";
+import ToggleButton from "@mui/material/ToggleButton";
+import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 
 interface Props {
   tasks: Task[] | null;
   session: Session | null;
 }
 
+type FilterOptions = "all" | "pending" | "completed";
+
 export function TasksClient({ tasks, session }: Props) {
   const [seletedTask, setSelectedTask] = useState<Task | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [taskFilter, setTaskFilter] = useState<FilterOptions>("all");
 
   const handleOpen = () => {
     setIsModalOpen(true);
@@ -33,8 +38,24 @@ export function TasksClient({ tasks, session }: Props) {
     handleOpen();
   };
 
+  const handleTaskFilterChange = (
+    e: React.MouseEvent<HTMLElement>,
+    selectedFilter: FilterOptions,
+  ) => {
+    setTaskFilter(selectedFilter);
+  };
+
   return (
     <div>
+      <ToggleButtonGroup
+        value={taskFilter}
+        exclusive
+        onChange={handleTaskFilterChange}
+      >
+        <ToggleButton value="all">All</ToggleButton>
+        <ToggleButton value="pending">Pending</ToggleButton>
+        <ToggleButton value="completed">Completed</ToggleButton>
+      </ToggleButtonGroup>
       <div className="flex gap-2 justify-between items-baseline">
         <h1 className="mb-3 p-1 border-gray-400 font-bold">Tasks</h1>
         <button

@@ -5,6 +5,7 @@ import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import { Roboto } from "next/font/google";
 import { ThemeProvider } from "@mui/material/styles";
 import theme from "@/app/theme";
+import { Toaster } from "react-hot-toast";
 
 const roboto = Roboto({
   weight: ["300", "400", "500", "700"],
@@ -25,6 +26,11 @@ export default function RootLayout({
           <AppRouterCacheProvider options={{ enableCssLayer: true }}>
             <ThemeProvider theme={theme}>
               <Navbar />
+              <Toaster
+                toastOptions={{
+                  position: "top-center",
+                }}
+              />
               <main className="w-full p-2">{children}</main>
             </ThemeProvider>
           </AppRouterCacheProvider>

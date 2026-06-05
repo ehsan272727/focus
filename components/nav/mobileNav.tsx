@@ -24,7 +24,7 @@ export function MobileNav({ session, selected, changeNav }: Props) {
   }
 
   return (
-    <nav className="md:hidden absolute w-full px-2.5 py-1 bottom-1.5 border-t border-gray-300">
+    <nav className="md:hidden w-full h-16 fixed bottom-0 left-0 bg-white  px-2.5 py-1  border-t border-gray-300">
       <ul className="flex gap-4 justify-between items-center">
         <li onClick={() => handleSelect("overview", "/")}>
           <Link

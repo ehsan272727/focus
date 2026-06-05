@@ -57,7 +57,7 @@ export function TasksClient({ tasks, session }: Props) {
               return (
                 <li
                   key={task.id}
-                  className="py-3 px-2 rounded-lg border  md:border-0  border-purple-700 "
+                  className="py-3 px-2 rounded-lg border md:border-0  border-purple-700 "
                 >
                   <TaskItem task={task} />
                 </li>

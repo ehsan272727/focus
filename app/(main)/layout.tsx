@@ -21,17 +21,17 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={roboto.variable}>
-      <body className="container h-svh md:flex">
+      <body className="container h-svh md:flex md:flex-row-reverse">
         <SessionProvider>
           <AppRouterCacheProvider options={{ enableCssLayer: true }}>
             <ThemeProvider theme={theme}>
-              <Navbar />
               <Toaster
                 toastOptions={{
                   position: "top-center",
                 }}
               />
-              <main className="w-full p-2">{children}</main>
+              <main className="w-full p-2 pb-20">{children}</main>
+              <Navbar />
             </ThemeProvider>
           </AppRouterCacheProvider>
         </SessionProvider>

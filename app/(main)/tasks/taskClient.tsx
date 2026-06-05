@@ -6,7 +6,7 @@ import { Task } from "@/prisma/generated/client";
 import { Plus } from "lucide-react";
 import { Session } from "next-auth";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { addTask } from "./addTask";
 import { updateTask } from "./updateTask";
 import ToggleButton from "@mui/material/ToggleButton";
@@ -23,6 +23,25 @@ export function TasksClient({ tasks, session }: Props) {
   const [seletedTask, setSelectedTask] = useState<Task | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [taskFilter, setTaskFilter] = useState<FilterOptions>("all");
+  const filteredTasks = useMemo<Task[] | null>(
+    () => filterTasks(),
+    [tasks, taskFilter],
+  );
+
+  function filterTasks() {
+    if (!tasks) {
+      return null;
+    }
+    switch (taskFilter) {
+      case "completed":
+        return tasks.filter((task) => task.completed === true);
+
+      case "pending":
+        return tasks.filter((task) => task.completed === false);
+      default:
+        return tasks;
+    }
+  }
 
   const handleOpen = () => {
     setIsModalOpen(true);
@@ -42,7 +61,9 @@ export function TasksClient({ tasks, session }: Props) {
     e: React.MouseEvent<HTMLElement>,
     selectedFilter: FilterOptions,
   ) => {
-    setTaskFilter(selectedFilter);
+    if (selectedFilter !== null) {
+      setTaskFilter(selectedFilter);
+    }
   };
 
   return (
@@ -87,8 +108,8 @@ export function TasksClient({ tasks, session }: Props) {
       />
       <div>
         <ol className="flex flex-col gap-5">
-          {tasks &&
-            tasks.map((task) => {
+          {filteredTasks &&
+            filteredTasks.map((task) => {
               return (
                 <li
                   key={task.id}

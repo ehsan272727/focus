@@ -128,10 +128,7 @@ export function TasksClient({ tasks, session }: Props) {
           {filteredTasks &&
             filteredTasks.map((task) => {
               return (
-                <li
-                  key={task.id}
-                  className="py-3 px-2 rounded-lg border md:border-0  border-primary "
-                >
+                <li key={task.id}>
                   <TaskItem task={task} openEditForm={handleEditForm} />
                 </li>
               );

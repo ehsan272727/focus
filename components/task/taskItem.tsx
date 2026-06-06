@@ -1,8 +1,12 @@
 "use client";
 
 import { Task } from "@/prisma/generated/client";
-import { Check, Pencil } from "lucide-react";
+import { Check, EllipsisVertical, Pencil, Trash } from "lucide-react";
 import { toggleTaskComplete } from "./toggleComplete";
+import Button from "@mui/material/Button";
+import Menu from "@mui/material/Menu";
+import MenuItem from "@mui/material/MenuItem";
+import { MouseEvent, useId, useState } from "react";
 
 const MONTHS = [
   "January",
@@ -25,6 +29,11 @@ interface Props {
 }
 
 export function TaskItem({ task, openEditForm }: Props) {
+  const id = useId();
+  const buttonId = `${id}-button`;
+  const menuId = `${id}-menu`;
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  const isMenuOpen = Boolean(anchorEl);
   const formatTime = (date: Date) => {
     return `${date.getDate()} ${MONTHS[date.getMonth()]} ${date.getFullYear()}`;
   };
@@ -33,8 +42,18 @@ export function TaskItem({ task, openEditForm }: Props) {
     toggleTaskComplete(task);
   };
 
+  const handleOpenMenu = (event: MouseEvent<HTMLButtonElement>) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleCloseMenu = () => {
+    setAnchorEl(null);
+  };
+
   return (
-    <div className="flex justify-between items-center gap-2 ">
+    <div
+      className={`flex justify-between items-center bg-gray-50 gap-2 py-3 px-2 rounded-lg border-primary ${anchorEl && "bg-primary-light"}`}
+    >
       <button
         onClick={toggleComplete}
         className={`self-start flex justify-center items-center mt-1 w-6 h-6 md:w-7 md:h-7 border border-gray-400 rounded-full ${task.completed ? "bg-green-700" : ""}`}
@@ -62,12 +81,51 @@ export function TaskItem({ task, openEditForm }: Props) {
           </div>
         )}
       </div>
-      <button
-        onClick={() => openEditForm(task)}
-        className="ml-auto cursor-pointer"
-      >
-        <Pencil size={20} />
-      </button>
+      <div className="ml-auto">
+        <Button
+          id={buttonId}
+          aria-controls={isMenuOpen ? menuId : undefined}
+          aria-haspopup="true"
+          aria-expanded={isMenuOpen}
+          onClick={handleOpenMenu}
+          className="cursor-pointer"
+        >
+          <EllipsisVertical />
+        </Button>
+        <Menu
+          id={menuId}
+          anchorEl={anchorEl}
+          open={isMenuOpen}
+          onClose={handleCloseMenu}
+          slotProps={{
+            list: {
+              "aria-labelledby": buttonId,
+            },
+          }}
+        >
+          <MenuItem
+            onClick={() => {
+              openEditForm(task);
+              handleCloseMenu();
+            }}
+          >
+            <div className="flex items-center gap-2">
+              <Pencil className="size-5 xl:size-6" />
+              <span className="xl:text-lg">Edit</span>
+            </div>
+          </MenuItem>
+          <MenuItem
+            onClick={() => {
+              handleCloseMenu();
+            }}
+          >
+            <div className="flex items-center gap-2">
+              <Trash className="size-5 xl:size-6" />
+              <span className="xl:text-lg">Remove</span>
+            </div>
+          </MenuItem>
+        </Menu>
+      </div>
     </div>
   );
 }

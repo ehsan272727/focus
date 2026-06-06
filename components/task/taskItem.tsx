@@ -26,9 +26,10 @@ const MONTHS = [
 interface Props {
   task: Task;
   openEditForm: (task: Task) => void;
+  deleteTask: (task: Task) => void;
 }
 
-export function TaskItem({ task, openEditForm }: Props) {
+export function TaskItem({ task, openEditForm, deleteTask }: Props) {
   const id = useId();
   const buttonId = `${id}-button`;
   const menuId = `${id}-menu`;
@@ -117,6 +118,7 @@ export function TaskItem({ task, openEditForm }: Props) {
           <MenuItem
             onClick={() => {
               handleCloseMenu();
+              deleteTask(task);
             }}
           >
             <div className="flex items-center gap-2">

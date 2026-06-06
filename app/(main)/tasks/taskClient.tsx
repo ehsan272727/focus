@@ -11,6 +11,7 @@ import { addTask } from "./addTask";
 import { updateTask } from "./updateTask";
 import ToggleButton from "@mui/material/ToggleButton";
 import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
+import { deleteTask } from "./deleteTask";
 
 interface Props {
   tasks: Task[] | null;
@@ -129,7 +130,11 @@ export function TasksClient({ tasks, session }: Props) {
             filteredTasks.map((task) => {
               return (
                 <li key={task.id}>
-                  <TaskItem task={task} openEditForm={handleEditForm} />
+                  <TaskItem
+                    task={task}
+                    openEditForm={handleEditForm}
+                    deleteTask={deleteTask}
+                  />
                 </li>
               );
             })}

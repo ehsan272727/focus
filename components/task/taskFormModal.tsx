@@ -168,7 +168,7 @@ export function TaskFormModal({
           type="submit"
           form="new-task-form"
           variant="contained"
-          className="flex-1 max-w-52 bg-purple-700"
+          className="flex-1 max-w-52"
         >
           {task ? "Save" : "Add"}
         </Button>

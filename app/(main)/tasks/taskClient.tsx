@@ -6,7 +6,7 @@ import { Task } from "@/prisma/generated/client";
 import { Plus } from "lucide-react";
 import { Session } from "next-auth";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { addTask } from "./addTask";
 import { updateTask } from "./updateTask";
 import ToggleButton from "@mui/material/ToggleButton";
@@ -68,20 +68,11 @@ export function TasksClient({ tasks, session }: Props) {
 
   return (
     <div>
-      <ToggleButtonGroup
-        value={taskFilter}
-        exclusive
-        onChange={handleTaskFilterChange}
-      >
-        <ToggleButton value="all">All</ToggleButton>
-        <ToggleButton value="pending">Pending</ToggleButton>
-        <ToggleButton value="completed">Completed</ToggleButton>
-      </ToggleButtonGroup>
       <div className="flex gap-2 justify-between items-baseline">
         <h1 className="mb-3 p-1 border-gray-400 font-bold">Tasks</h1>
         <button
           onClick={handleOpen}
-          className="flex items-center justify-between px-2 py-1 text-white font-bold rounded-md bg-purple-700"
+          className="flex items-center justify-between px-2 py-1 text-white font-bold rounded-md bg-primary"
         >
           <span>New</span>
           <Plus size={22} />
@@ -107,13 +98,37 @@ export function TasksClient({ tasks, session }: Props) {
         updateTask={updateTask}
       />
       <div>
+        <div className="mb-5">
+          <ToggleButtonGroup
+            value={taskFilter}
+            exclusive
+            color="primary"
+            onChange={handleTaskFilterChange}
+          >
+            <ToggleButton
+              value="all"
+              className="p-2 rounded-2xl rounded-r-none"
+            >
+              All
+            </ToggleButton>
+            <ToggleButton value="pending" className="p-2">
+              Pending
+            </ToggleButton>
+            <ToggleButton
+              value="completed"
+              className="p-2 rounded-2xl rounded-l-none"
+            >
+              Completed
+            </ToggleButton>
+          </ToggleButtonGroup>
+        </div>
         <ol className="flex flex-col gap-5">
           {filteredTasks &&
             filteredTasks.map((task) => {
               return (
                 <li
                   key={task.id}
-                  className="py-3 px-2 rounded-lg border md:border-0  border-purple-700 "
+                  className="py-3 px-2 rounded-lg border md:border-0  border-primary "
                 >
                   <TaskItem task={task} openEditForm={handleEditForm} />
                 </li>

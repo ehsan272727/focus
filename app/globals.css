@@ -1,2 +1,7 @@
 @layer theme, base, mui, components, utilities;
 @import "tailwindcss";
+
+@theme inline {
+  --color-primary: var(--color-purple-700);
+  --color-primary-light: var(--color-purple-200);
+}

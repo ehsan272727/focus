@@ -76,11 +76,20 @@ model Task {
   completed Boolean @default(false)
 }
 
+enum Frequency {
+  DAILY
+  WEEKLY
+  CUSTOM
+}
+
 model Habit {
   id Int @id @default(autoincrement())
   name String
+  details String?
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
   userId String 
+  frequency Frequency
+  days Int[]
   createdAt DateTime? @default(now())
   logs HabitLog[]
 }

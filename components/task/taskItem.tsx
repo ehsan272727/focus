@@ -7,6 +7,7 @@ import Button from "@mui/material/Button";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import { MouseEvent, useId, useState } from "react";
+import { DeleteModal } from "./deleteModal";
 
 const MONTHS = [
   "January",
@@ -35,6 +36,9 @@ export function TaskItem({ task, openEditForm, deleteTask }: Props) {
   const menuId = `${id}-menu`;
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const isMenuOpen = Boolean(anchorEl);
+
+  const [isConfirmModalOpen, setIsConfirmModalOpen] = useState<boolean>(false);
+
   const formatTime = (date: Date) => {
     return `${date.getDate()} ${MONTHS[date.getMonth()]} ${date.getFullYear()}`;
   };
@@ -43,12 +47,23 @@ export function TaskItem({ task, openEditForm, deleteTask }: Props) {
     toggleTaskComplete(task);
   };
 
+  const handleCloseModal = () => {
+    setIsConfirmModalOpen(false);
+    setAnchorEl(null);
+  };
+
   const handleOpenMenu = (event: MouseEvent<HTMLButtonElement>) => {
     setAnchorEl(event.currentTarget);
   };
 
   const handleCloseMenu = () => {
     setAnchorEl(null);
+  };
+
+  const handleDeleteConfirm = () => {
+    setIsConfirmModalOpen(false);
+    handleCloseMenu();
+    deleteTask(task);
   };
 
   return (
@@ -117,8 +132,7 @@ export function TaskItem({ task, openEditForm, deleteTask }: Props) {
           </MenuItem>
           <MenuItem
             onClick={() => {
-              handleCloseMenu();
-              deleteTask(task);
+              setIsConfirmModalOpen(true);
             }}
           >
             <div className="flex items-center gap-2">
@@ -126,6 +140,12 @@ export function TaskItem({ task, openEditForm, deleteTask }: Props) {
               <span className="xl:text-lg">Remove</span>
             </div>
           </MenuItem>
+          <DeleteModal
+            task={task}
+            isOpen={isConfirmModalOpen}
+            handleConfirm={handleDeleteConfirm}
+            handleClose={handleCloseModal}
+          />
         </Menu>
       </div>
     </div>

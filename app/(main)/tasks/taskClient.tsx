@@ -4,8 +4,6 @@ import { TaskFormModal } from "@/components";
 import { TaskItem } from "@/components/task/taskItem";
 import { Task } from "@/prisma/generated/client";
 import { Plus } from "lucide-react";
-import { Session } from "next-auth";
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import { addTask } from "./addTask";
 import { updateTask } from "./updateTask";
@@ -15,12 +13,11 @@ import { deleteTask } from "./deleteTask";
 
 interface Props {
   tasks: Task[] | null;
-  session: Session | null;
 }
 
 type FilterOptions = "all" | "pending" | "completed";
 
-export function TasksClient({ tasks, session }: Props) {
+export function TasksClient({ tasks }: Props) {
   const [seletedTask, setSelectedTask] = useState<Task | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [taskFilter, setTaskFilter] = useState<FilterOptions>("all");
@@ -81,18 +78,6 @@ export function TasksClient({ tasks, session }: Props) {
           <Plus size={22} />
         </button>
       </div>
-      {!session && (
-        <div>
-          <Link href="/sign-in" className="font-bold text-blue-900">
-            Sign in
-          </Link>{" "}
-          or{" "}
-          <Link href="/sign-up" className="font-bold text-blue-900">
-            Sign up
-          </Link>{" "}
-          to create and view tasks
-        </div>
-      )}
       <TaskFormModal
         isOpen={isModalOpen}
         task={seletedTask}

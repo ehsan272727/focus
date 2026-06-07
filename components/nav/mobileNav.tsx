@@ -44,37 +44,37 @@ export function MobileNav({ session, selected, changeNav }: Props) {
             </span>
           </Link>
         </li>
-        <li onClick={() => handleSelect("task", "/tasks")} className="-ml-3">
+        <li onClick={() => handleSelect("tasks", "/tasks")} className="-ml-3">
           <Link
             href="/tasks"
             onClick={(e) => e.preventDefault()}
             className="flex flex-col items-center gap-1"
           >
-            {selected === "task" ? (
+            {selected === "tasks" ? (
               <ClipboardList fill={ICON_COLOR} color={ICON_COLOR} />
             ) : (
               <ClipboardList />
             )}
             <span
-              className={`${selected === "task" ? "text-fuchsia-800" : ""}`}
+              className={`${selected === "tasks" ? "text-fuchsia-800" : ""}`}
             >
               Tasks
             </span>
           </Link>
         </li>
-        <li onClick={() => handleSelect("habit", "/habits")}>
+        <li onClick={() => handleSelect("habits", "/habits")}>
           <Link
             href="/habits"
             onClick={(e) => e.preventDefault()}
             className="flex flex-col items-center gap-1"
           >
-            {selected === "habit" ? (
+            {selected === "habits" ? (
               <Apple fill={ICON_COLOR} color={ICON_COLOR} />
             ) : (
               <Apple />
             )}
             <span
-              className={`${selected === "habit" ? "text-fuchsia-800" : ""}`}
+              className={`${selected === "habits" ? "text-fuchsia-800" : ""}`}
             >
               Habits
             </span>

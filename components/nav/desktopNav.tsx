@@ -48,42 +48,42 @@ export function DesktopNav({ session, selected, changeNav }: Props) {
           </Link>
         </li>
         <li
-          onClick={() => handleSelect("task", "/tasks")}
-          className={`px-2 py-2.5 rounded-lg ${selected === "task" ? "bg-purple-100" : ""}`}
+          onClick={() => handleSelect("tasks", "/tasks")}
+          className={`px-2 py-2.5 rounded-lg ${selected === "tasks" ? "bg-purple-100" : ""}`}
         >
           <Link
             href="/tasks"
             onClick={(e) => e.preventDefault()}
             className="flex gap-3"
           >
-            {selected === "task" ? (
+            {selected === "tasks" ? (
               <ClipboardList fill={ICON_COLOR} color={ICON_COLOR} />
             ) : (
               <ClipboardList />
             )}
             <span
-              className={`${selected === "task" ? "text-fuchsia-800" : ""}`}
+              className={`${selected === "tasks" ? "text-fuchsia-800" : ""}`}
             >
               Tasks
             </span>
           </Link>
         </li>
         <li
-          onClick={() => handleSelect("habit", "/habits")}
-          className={`px-2 py-2.5 rounded-lg ${selected === "habit" ? "bg-purple-100" : ""}`}
+          onClick={() => handleSelect("habits", "/habits")}
+          className={`px-2 py-2.5 rounded-lg ${selected === "habits" ? "bg-purple-100" : ""}`}
         >
           <Link
             href="/habits"
             onClick={(e) => e.preventDefault()}
             className="flex gap-3"
           >
-            {selected === "habit" ? (
+            {selected === "habits" ? (
               <Apple fill={ICON_COLOR} color={ICON_COLOR} />
             ) : (
               <Apple />
             )}
             <span
-              className={`${selected === "habit" ? "text-fuchsia-800" : ""}`}
+              className={`${selected === "habits" ? "text-fuchsia-800" : ""}`}
             >
               Habits
             </span>

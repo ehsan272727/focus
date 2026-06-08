@@ -2,7 +2,7 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { HabitsClient } from "./habitsClient";
 
-export default async function Tasks() {
+export default async function Habits() {
   const session = await auth();
 
   let habits = null;

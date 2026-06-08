@@ -19,19 +19,12 @@ import toast from "react-hot-toast";
 import { Habit } from "@/prisma/generated/client";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import Checkbox from "@mui/material/Checkbox";
-import { HabitCreateInput } from "@/prisma/generated/models";
-
-interface Data {
-  title: string;
-  description?: string;
-  dueDate: Date | null;
-}
 
 interface Props {
   isOpen: boolean;
   onClose: () => void;
-  addHabit: (habit: Habit) => Promise<void>;
-  updateHabit: (habit: Habit, newData: HabitCreateInput) => Promise<void>;
+  addHabit: (habit: FormInputs) => Promise<void>;
+  updateHabit: (habit: Habit, newData: FormInputs) => Promise<void>;
   habit: Habit | null;
 }
 
@@ -57,7 +50,7 @@ const schema = z
     },
   );
 
-type Inputs = z.infer<typeof schema>;
+export type FormInputs = z.infer<typeof schema>;
 
 const Transition = forwardRef(function Transition(
   props: TransitionProps & {
@@ -80,7 +73,7 @@ export function HabitFormModal({
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm<Inputs>({
+  } = useForm<FormInputs>({
     resolver: zodResolver(schema),
     defaultValues: {
       frequency: "DAILY",
@@ -91,19 +84,20 @@ export function HabitFormModal({
     reset({});
   }, [habit, reset]);
 
-  function onSubmit(data: Inputs) {
-    // const dueDate = date ? date.toDate() : null;
-    // try {
-    //   if (habit) {
-    //     updateHabit();
-    //     toast.success("UPDATED Task");
-    //   } else {
-    //     addHabit();
-    //     toast.success("ADDED Task");
-    //   }
-    // } catch (error) {
-    //   toast.error("There was an error");
-    // }
+  function onSubmit(data: FormInputs) {
+    console.log(data);
+
+    try {
+      if (habit) {
+        updateHabit(habit, data);
+        toast.success("UPDATED Task");
+      } else {
+        addHabit(data);
+        toast.success("ADDED Task");
+      }
+    } catch (error) {
+      toast.error("There was an error");
+    }
     handleClose();
   }
 

@@ -32,7 +32,7 @@ const frequencyOptions = ["DAILY", "WEEKLY", "CUSTOM"];
 
 const schema = z
   .object({
-    name: z.string().min(1),
+    name: z.string().min(1, { error: "Name is required" }),
     details: z.string().optional(),
     frequency: z.enum(frequencyOptions),
     days: z.array(z.number()).optional(),
@@ -76,6 +76,7 @@ export function HabitFormModal({
   } = useForm<FormInputs>({
     resolver: zodResolver(schema),
     defaultValues: {
+      name: "",
       frequency: "DAILY",
     },
   });
@@ -137,7 +138,7 @@ export function HabitFormModal({
               <TextField
                 {...field}
                 error={!!fieldState.error}
-                helperText={fieldState.error ? "Title is required" : ""}
+                helperText={fieldState.error?.message}
                 variant="standard"
                 label="Habit Name *"
               />

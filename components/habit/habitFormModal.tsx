@@ -19,6 +19,7 @@ import toast from "react-hot-toast";
 import { Habit } from "@/prisma/generated/client";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import Checkbox from "@mui/material/Checkbox";
+import { DayPicker } from "./dayPicker";
 
 interface Props {
   isOpen: boolean;
@@ -72,6 +73,7 @@ export function HabitFormModal({
     control,
     handleSubmit,
     reset,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<FormInputs>({
     resolver: zodResolver(schema),
@@ -81,9 +83,11 @@ export function HabitFormModal({
     },
   });
 
+  const isCustom = watch("frequency") === "CUSTOM";
+
   useEffect(() => {
-    reset({});
-  }, [habit, reset]);
+    reset({ frequency: "DAILY" });
+  }, [habit, isOpen, reset]);
 
   function onSubmit(data: FormInputs) {
     console.log(data);
@@ -129,7 +133,7 @@ export function HabitFormModal({
         <form
           onSubmit={handleSubmit(onSubmit)}
           id="new-task-form"
-          className="flex flex-col gap-10 max-w-60"
+          className="flex flex-col max-w-60"
         >
           <Controller
             name="name"
@@ -154,6 +158,7 @@ export function HabitFormModal({
                 variant="standard"
                 label="Details"
                 multiline
+                className="mt-8"
               />
             )}
           />
@@ -161,7 +166,7 @@ export function HabitFormModal({
             name="frequency"
             control={control}
             render={({ field }) => (
-              <div className="flex flex-col gap-2">
+              <div className="mt-7 flex flex-col md:flex-row gap-2">
                 {frequencyOptions.map((item) => (
                   <FormControlLabel
                     key={item}
@@ -174,6 +179,15 @@ export function HabitFormModal({
                     }
                   />
                 ))}
+              </div>
+            )}
+          />
+          <Controller
+            name="days"
+            control={control}
+            render={({ field }) => (
+              <div className="mt-4">
+                <DayPicker field={field} isCustom={isCustom} />
               </div>
             )}
           />

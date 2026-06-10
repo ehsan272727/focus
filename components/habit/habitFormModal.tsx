@@ -20,6 +20,8 @@ import { Habit } from "@/prisma/generated/client";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import Checkbox from "@mui/material/Checkbox";
 import { DayPicker } from "./dayPicker";
+import { TransitionGroup } from "react-transition-group";
+import Collapse from "@mui/material/Collapse";
 
 interface Props {
   isOpen: boolean;
@@ -185,9 +187,11 @@ export function HabitFormModal({
             name="days"
             control={control}
             render={({ field }) => (
-              <div className="mt-4">
-                <DayPicker field={field} isCustom={isCustom} />
-              </div>
+              <Collapse in={isCustom}>
+                <div className="mt-2.5">
+                  <DayPicker field={field} />
+                </div>
+              </Collapse>
             )}
           />
         </form>

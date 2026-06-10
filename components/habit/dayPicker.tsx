@@ -10,7 +10,6 @@ type FormInputs = {
 
 interface Props {
   field: ControllerRenderProps<FormInputs, "days">;
-  isCustom: boolean;
 }
 
 const daysOfTheWeek = ["S", "M", "T", "W", "T", "F", "S"];

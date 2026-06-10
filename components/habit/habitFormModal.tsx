@@ -6,21 +6,16 @@ import DialogContent from "@mui/material/DialogContent";
 import DialogTitle from "@mui/material/DialogTitle";
 import Slide from "@mui/material/Slide";
 import TextField from "@mui/material/TextField";
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import { DatePicker } from "@mui/x-date-pickers/DatePicker";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { TransitionProps } from "@mui/material/transitions";
 import { CircleX } from "lucide-react";
 import { forwardRef, useEffect } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { z } from "zod";
-import dayjs, { Dayjs } from "dayjs";
 import toast from "react-hot-toast";
 import { Habit } from "@/prisma/generated/client";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import Checkbox from "@mui/material/Checkbox";
 import { DayPicker } from "./dayPicker";
-import { TransitionGroup } from "react-transition-group";
 import Collapse from "@mui/material/Collapse";
 
 interface Props {

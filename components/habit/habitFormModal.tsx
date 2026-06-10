@@ -86,24 +86,24 @@ export function HabitFormModal({
   const isCustom = watch("frequency") === "CUSTOM";
 
   useEffect(() => {
-    reset({ frequency: "DAILY" });
+    reset({ name: "", frequency: "DAILY" });
   }, [habit, isOpen, reset]);
 
   function onSubmit(data: FormInputs) {
     console.log(data);
 
-    try {
-      if (habit) {
-        updateHabit(habit, data);
-        toast.success("UPDATED Task");
-      } else {
-        addHabit(data);
-        toast.success("ADDED Task");
-      }
-    } catch (error) {
-      toast.error("There was an error");
-    }
-    handleClose();
+    // try {
+    //   if (habit) {
+    //     updateHabit(habit, data);
+    //     toast.success("UPDATED Task");
+    //   } else {
+    //     addHabit(data);
+    //     toast.success("ADDED Task");
+    //   }
+    // } catch (error) {
+    //   toast.error("There was an error");
+    // }
+    // handleClose();
   }
 
   function handleClose() {
@@ -153,8 +153,7 @@ export function HabitFormModal({
             control={control}
             render={({ field }) => (
               <TextField
-                value={field.value}
-                onChange={(newValue) => field.onChange(newValue)}
+                {...field}
                 variant="standard"
                 label="Details"
                 multiline

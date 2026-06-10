@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { ControllerRenderProps, FieldValues } from "react-hook-form";
+import { ControllerRenderProps } from "react-hook-form";
 
 type FormInputs = {
   name: string;

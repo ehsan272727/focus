@@ -70,6 +70,7 @@ export function HabitFormModal({
     control,
     handleSubmit,
     reset,
+    resetField,
     watch,
     formState: { errors, isSubmitting },
   } = useForm<FormInputs>({
@@ -83,24 +84,28 @@ export function HabitFormModal({
   const isCustom = watch("frequency") === "CUSTOM";
 
   useEffect(() => {
+    if (!isCustom) {
+      resetField("days");
+    }
+  }, [isCustom, resetField]);
+
+  useEffect(() => {
     reset({ name: "", frequency: "DAILY" });
   }, [habit, isOpen, reset]);
 
   function onSubmit(data: FormInputs) {
-    console.log(data);
-
-    // try {
-    //   if (habit) {
-    //     updateHabit(habit, data);
-    //     toast.success("UPDATED Task");
-    //   } else {
-    //     addHabit(data);
-    //     toast.success("ADDED Task");
-    //   }
-    // } catch (error) {
-    //   toast.error("There was an error");
-    // }
-    // handleClose();
+    try {
+      if (habit) {
+        updateHabit(habit, data);
+        toast.success("UPDATED Task");
+      } else {
+        addHabit(data);
+        toast.success("ADDED Task");
+      }
+    } catch (error) {
+      toast.error("There was an error");
+    }
+    handleClose();
   }
 
   function handleClose() {

@@ -131,7 +131,7 @@ export function HabitFormModal({
           <CircleX />
         </button>
       </div>
-      <DialogContent className="flex-none mb-4">
+      <DialogContent className="flex-none pb-0">
         <form
           onSubmit={handleSubmit(onSubmit)}
           id="new-task-form"
@@ -196,7 +196,7 @@ export function HabitFormModal({
           />
         </form>
       </DialogContent>
-      <DialogActions className="justify-start gap-1">
+      <DialogActions className="mt-5 justify-start gap-1">
         <Button
           onClick={handleClose}
           className="flex-1 max-w-52 text-black border"

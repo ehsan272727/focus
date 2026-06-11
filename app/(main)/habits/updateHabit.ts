@@ -2,14 +2,19 @@
 
 import { prisma } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
-import { Habit } from "@/prisma/generated/client";
-import { FormInputs } from "@/components/habit";
+import { Frequency, Habit } from "@/prisma/generated/client";
+
+interface FormInputs {
+  name: string;
+  frequency: Frequency;
+  details?: string | undefined;
+  days?: number[] | undefined;
+}
 
 export async function updateHabit(prevData: Habit, newData: FormInputs) {
-  const { id, userId, ...data } = prevData;
-  await prisma.task.update({
+  await prisma.habit.update({
     where: { id: prevData.id },
-    data: { ...data, ...newData },
+    data: { ...newData },
   });
 
   revalidatePath("/habits");

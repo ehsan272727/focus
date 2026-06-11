@@ -1,11 +1,12 @@
 "use client";
 
-import { HabitFormModal } from "@/components/habit";
+import { HabitFormModal, HabitItem } from "@/components/habit";
 import { Habit } from "@/prisma/generated/client";
 import { Plus } from "lucide-react";
 import { useState } from "react";
 import { addHabit } from "./addHabit";
 import { updateHabit } from "./updateHabit";
+import { deleteHabit } from "./deleteHabit";
 
 interface Props {
   habits: Habit[] | null;
@@ -21,6 +22,12 @@ export function HabitsClient({ habits }: Props) {
 
   const onClose = () => {
     setIsModalOpen(false);
+    setSelectedHabit(null);
+  };
+
+  const handleEditForm = (habit: Habit) => {
+    setSelectedHabit(habit);
+    handleOpen();
   };
 
   return (
@@ -44,6 +51,20 @@ export function HabitsClient({ habits }: Props) {
           <Plus size={22} />
         </button>
       </div>
+      <ol className="flex flex-col gap-5">
+        {habits &&
+          habits.map((habit) => {
+            return (
+              <li key={habit.id}>
+                <HabitItem
+                  habit={habit}
+                  openEditForm={handleEditForm}
+                  deleteTask={deleteHabit}
+                />
+              </li>
+            );
+          })}
+      </ol>
     </div>
   );
 }

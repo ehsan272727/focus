@@ -24,7 +24,7 @@ interface Props {
   deleteTask: (habit: Habit) => void;
 }
 
-export function TaskItem({ habit, openEditForm, deleteTask }: Props) {
+export function HabitItem({ habit, openEditForm, deleteTask }: Props) {
   const id = useId();
   const buttonId = `${id}-button`;
   const menuId = `${id}-menu`;

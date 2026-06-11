@@ -12,17 +12,24 @@ import { forwardRef, useEffect } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { z } from "zod";
 import toast from "react-hot-toast";
-import { Habit } from "@/prisma/generated/client";
+import { Frequency, Habit } from "@/prisma/generated/client";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import Checkbox from "@mui/material/Checkbox";
 import { DayPicker } from "./dayPicker";
 import Collapse from "@mui/material/Collapse";
 
+interface updateInputs {
+  name: string;
+  frequency: Frequency;
+  details?: string | undefined;
+  days?: number[] | undefined;
+}
+
 interface Props {
   isOpen: boolean;
   onClose: () => void;
   addHabit: (habit: FormInputs) => Promise<void>;
-  updateHabit: (habit: Habit, newData: FormInputs) => Promise<void>;
+  updateHabit: (habit: Habit, newData: updateInputs) => Promise<void>;
   habit: Habit | null;
 }
 
@@ -75,10 +82,6 @@ export function HabitFormModal({
     formState: { errors, isSubmitting },
   } = useForm<FormInputs>({
     resolver: zodResolver(schema),
-    defaultValues: {
-      name: "",
-      frequency: "DAILY",
-    },
   });
 
   const isCustom = watch("frequency") === "CUSTOM";
@@ -90,13 +93,23 @@ export function HabitFormModal({
   }, [isCustom, resetField]);
 
   useEffect(() => {
-    reset({ name: "", frequency: "DAILY" });
+    reset({
+      name: habit?.name || "",
+      details: habit?.details || "",
+      frequency: habit?.frequency || "DAILY",
+      days: habit?.days || [],
+    });
   }, [habit, isOpen, reset]);
 
   function onSubmit(data: FormInputs) {
     try {
       if (habit) {
-        updateHabit(habit, data);
+        updateHabit(habit, {
+          name: data.name,
+          details: data.details,
+          frequency: data.frequency as Frequency,
+          days: data.days,
+        });
         toast.success("UPDATED Task");
       } else {
         addHabit(data);

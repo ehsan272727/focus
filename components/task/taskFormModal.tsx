@@ -17,19 +17,12 @@ import { z } from "zod";
 import dayjs, { Dayjs } from "dayjs";
 import toast from "react-hot-toast";
 import { Task } from "@/prisma/generated/client";
-
-interface Data {
-  title: string;
-  description?: string;
-  dueDate: Date | null;
-}
+import { addTask, updateTask } from "@/app/actions/task";
 
 interface Props {
   isOpen: boolean;
-  onClose: () => void;
-  addTask: (data: Data) => Promise<void>;
-  updateTask: (task: Task, newData: Data) => Promise<void>;
   task: Task | null;
+  onClose: () => void;
 }
 
 const schema = z.object({
@@ -49,13 +42,7 @@ const Transition = forwardRef(function Transition(
   return <Slide direction="up" ref={ref} {...props} />;
 });
 
-export function TaskFormModal({
-  isOpen,
-  onClose,
-  addTask,
-  updateTask,
-  task,
-}: Props) {
+export function TaskFormModal({ task, isOpen, onClose }: Props) {
   const {
     control,
     handleSubmit,

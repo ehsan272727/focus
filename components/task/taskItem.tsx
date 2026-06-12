@@ -8,6 +8,7 @@ import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import { MouseEvent, useId, useState } from "react";
 import { DeleteModal } from "./deleteModal";
+import { deleteTask } from "@/app/actions/task";
 
 const MONTHS = [
   "January",
@@ -27,10 +28,9 @@ const MONTHS = [
 interface Props {
   task: Task;
   openEditForm: (task: Task) => void;
-  deleteTask: (task: Task) => void;
 }
 
-export function TaskItem({ task, openEditForm, deleteTask }: Props) {
+export function TaskItem({ task, openEditForm }: Props) {
   const id = useId();
   const buttonId = `${id}-button`;
   const menuId = `${id}-menu`;

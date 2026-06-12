@@ -4,9 +4,6 @@ import { HabitFormModal, HabitItem } from "@/components/habit";
 import { Habit } from "@/prisma/generated/client";
 import { Plus } from "lucide-react";
 import { useState } from "react";
-import { addHabit } from "./addHabit";
-import { updateHabit } from "./updateHabit";
-import { deleteHabit } from "./deleteHabit";
 
 interface Props {
   habits: Habit[] | null;
@@ -36,8 +33,6 @@ export function HabitsClient({ habits }: Props) {
         habit={selectedHabit}
         isOpen={isModalOpen}
         onClose={onClose}
-        addHabit={addHabit}
-        updateHabit={updateHabit}
       />
       <div className="flex gap-2 justify-between items-baseline">
         <h1 className="mb-3 p-1 border-gray-400 font-bold text-2xl md:text-3xl">
@@ -56,11 +51,7 @@ export function HabitsClient({ habits }: Props) {
           habits.map((habit) => {
             return (
               <li key={habit.id}>
-                <HabitItem
-                  habit={habit}
-                  openEditForm={handleEditForm}
-                  deleteTask={deleteHabit}
-                />
+                <HabitItem habit={habit} openEditForm={handleEditForm} />
               </li>
             );
           })}

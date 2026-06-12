@@ -17,20 +17,12 @@ import FormControlLabel from "@mui/material/FormControlLabel";
 import Checkbox from "@mui/material/Checkbox";
 import { DayPicker } from "./dayPicker";
 import Collapse from "@mui/material/Collapse";
-
-interface updateInputs {
-  name: string;
-  frequency: Frequency;
-  details?: string | undefined;
-  days?: number[] | undefined;
-}
+import { addHabit, updateHabit } from "@/app/actions/habit";
 
 interface Props {
   isOpen: boolean;
-  onClose: () => void;
-  addHabit: (habit: FormInputs) => Promise<void>;
-  updateHabit: (habit: Habit, newData: updateInputs) => Promise<void>;
   habit: Habit | null;
+  onClose: () => void;
 }
 
 const frequencyOptions = ["DAILY", "WEEKLY", "CUSTOM"];
@@ -66,13 +58,7 @@ const Transition = forwardRef(function Transition(
   return <Slide direction="up" ref={ref} {...props} />;
 });
 
-export function HabitFormModal({
-  isOpen,
-  onClose,
-  addHabit,
-  updateHabit,
-  habit,
-}: Props) {
+export function HabitFormModal({ isOpen, habit, onClose }: Props) {
   const {
     control,
     handleSubmit,

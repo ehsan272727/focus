@@ -5,11 +5,8 @@ import { TaskItem } from "@/components/task/taskItem";
 import { Task } from "@/prisma/generated/client";
 import { Plus } from "lucide-react";
 import { useMemo, useState } from "react";
-import { addTask } from "./addTask";
-import { updateTask } from "./updateTask";
 import ToggleButton from "@mui/material/ToggleButton";
 import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
-import { deleteTask } from "./deleteTask";
 
 interface Props {
   tasks: Task[] | null;
@@ -82,8 +79,6 @@ export function TasksClient({ tasks }: Props) {
         isOpen={isModalOpen}
         task={seletedTask}
         onClose={onClose}
-        addTask={addTask}
-        updateTask={updateTask}
       />
       <div>
         <div className="mb-5">
@@ -115,11 +110,7 @@ export function TasksClient({ tasks }: Props) {
             filteredTasks.map((task) => {
               return (
                 <li key={task.id}>
-                  <TaskItem
-                    task={task}
-                    openEditForm={handleEditForm}
-                    deleteTask={deleteTask}
-                  />
+                  <TaskItem task={task} openEditForm={handleEditForm} />
                 </li>
               );
             })}

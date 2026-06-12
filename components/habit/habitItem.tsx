@@ -1,13 +1,14 @@
 "use client";
 
-import { Habit } from "@/prisma/generated/client";
-import { EllipsisVertical, Pencil, Trash } from "lucide-react";
+import { Habit, HabitLog } from "@/prisma/generated/client";
+import { Check, EllipsisVertical, Pencil, Trash } from "lucide-react";
 import Button from "@mui/material/Button";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
-import { MouseEvent, useId, useState } from "react";
+import { MouseEvent, useEffect, useId, useState } from "react";
 import { DeleteModal } from "./deleteModal";
-import { deleteHabit } from "@/app/actions/habit";
+import { deleteHabit, toggleHabitLog } from "@/app/actions/habit";
+import { getHabitLogs } from "@/app/actions/habit";
 
 const daysOfTheWeek = [
   { value: "S", name: "Sunday" },
@@ -32,6 +33,15 @@ export function HabitItem({ habit, openEditForm }: Props) {
   const isMenuOpen = Boolean(anchorEl);
 
   const [isConfirmModalOpen, setIsConfirmModalOpen] = useState<boolean>(false);
+
+  const [habitLogs, setHabitLogs] = useState<HabitLog[]>([]);
+  const lastLog = habitLogs.length > 0 ? habitLogs.at(-1) : false;
+
+  useEffect(() => {
+    getHabitLogs(habit).then((logs) => {
+      setHabitLogs(logs);
+    });
+  }, [habit]);
 
   const handleCloseModal = () => {
     setIsConfirmModalOpen(false);
@@ -117,7 +127,20 @@ export function HabitItem({ habit, openEditForm }: Props) {
       </div>
       <div>
         {habit.frequency === "DAILY" && (
-          <p className="font-bold text-primary">Every Day</p>
+          <div className="flex flex-col gap-2">
+            <p className="font-bold text-primary">Every Day</p>
+            {lastLog && (
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => toggleHabitLog(lastLog)}
+                  className={`self-start flex justify-center items-center mt-1 w-6 h-6 md:w-7 md:h-7 border border-gray-400 rounded-full ${lastLog.completed ? "bg-green-700" : ""}`}
+                >
+                  {lastLog.completed && <Check size={20} color="#ffffff" />}
+                </button>
+                <div>{lastLog.completed ? "Today is Done" : "Today"}</div>
+              </div>
+            )}
+          </div>
         )}
       </div>
     </div>

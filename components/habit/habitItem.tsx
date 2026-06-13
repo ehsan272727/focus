@@ -5,10 +5,11 @@ import { Check, EllipsisVertical, Pencil, Trash } from "lucide-react";
 import Button from "@mui/material/Button";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
-import { MouseEvent, useEffect, useId, useState } from "react";
+import { MouseEvent, useEffect, useId, useState, useTransition } from "react";
 import { DeleteModal } from "./deleteModal";
 import { deleteHabit, toggleHabitLog } from "@/app/actions/habit";
 import { getHabitLogs } from "@/app/actions/habit";
+import CircularProgress from "@mui/material/CircularProgress";
 
 const daysOfTheWeek = [
   { value: "S", name: "Sunday" },
@@ -36,6 +37,14 @@ export function HabitItem({ habit, openEditForm }: Props) {
 
   const [habitLogs, setHabitLogs] = useState<HabitLog[]>([]);
   const lastLog = habitLogs.length > 0 ? habitLogs.at(-1) : false;
+
+  const [isPending, startTransition] = useTransition();
+
+  const handleToggleLog = (log: HabitLog) => {
+    startTransition(async () => {
+      await toggleHabitLog(log);
+    });
+  };
 
   useEffect(() => {
     getHabitLogs(habit).then((logs) => {
@@ -129,26 +138,31 @@ export function HabitItem({ habit, openEditForm }: Props) {
         {habit.frequency === "DAILY" && (
           <div className="flex flex-col gap-2">
             <p className="font-bold text-primary">Every Day</p>
-            {lastLog && (
+            {lastLog && !isPending ? (
               <div className="flex items-center gap-2">
                 <button
-                  onClick={() => toggleHabitLog(lastLog)}
+                  onClick={() => handleToggleLog(lastLog)}
                   className={`self-start flex justify-center items-center mt-1 w-6 h-6 md:w-7 md:h-7 border border-gray-400 rounded-full ${lastLog.completed ? "bg-green-700" : ""}`}
                 >
                   {lastLog.completed && <Check size={20} color="#ffffff" />}
                 </button>
                 <div>{lastLog.completed ? "Today is Done" : "Today"}</div>
               </div>
+            ) : (
+              <CircularProgress
+                aria-label="updating log"
+                className="w-7! h-7! md:w-8! md:h-8!"
+              />
             )}
           </div>
         )}
         {habit.frequency === "WEEKLY" && (
           <div className="flex flex-col gap-2">
             <p className="font-bold text-primary">Every Week</p>
-            {lastLog && (
+            {lastLog && !isPending ? (
               <div className="flex items-center gap-2">
                 <button
-                  onClick={() => toggleHabitLog(lastLog)}
+                  onClick={() => handleToggleLog(lastLog)}
                   className={`self-start flex justify-center items-center mt-1 w-6 h-6 md:w-7 md:h-7 border border-gray-400 rounded-full ${lastLog.completed ? "bg-green-700" : ""}`}
                 >
                   {lastLog.completed && <Check size={20} color="#ffffff" />}
@@ -157,6 +171,11 @@ export function HabitItem({ habit, openEditForm }: Props) {
                   {lastLog.completed ? "This Week is Done" : "This Week"}
                 </div>
               </div>
+            ) : (
+              <CircularProgress
+                aria-label="updating log"
+                className="w-7! h-7! md:w-8! md:h-8!"
+              />
             )}
           </div>
         )}

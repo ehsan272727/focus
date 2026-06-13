@@ -4,30 +4,59 @@ import { prisma } from "@/lib/prisma";
 import { Habit, HabitLog } from "@/prisma/generated/client";
 import { revalidatePath } from "next/cache";
 
-function isSameDay(d1: Date, d2: Date) {
+function isSameDay(date: Date) {
+  const now = new Date();
+
   return (
-    d1.getFullYear() === d2.getFullYear() &&
-    d1.getMonth() === d2.getMonth() &&
-    d1.getDate() == d2.getDate()
+    date.getFullYear() === now.getFullYear() &&
+    date.getMonth() === now.getMonth() &&
+    date.getDate() == now.getDate()
   );
+}
+
+function isSameWeek(date: Date) {
+  const now = new Date();
+
+  const startOfWeek = new Date(now);
+  startOfWeek.setDate(now.getDate() - now.getDay());
+  startOfWeek.setHours(0, 0, 0, 0);
+
+  const endOfWeek = new Date(startOfWeek);
+  endOfWeek.setDate(startOfWeek.getDate() + 6);
+  endOfWeek.setHours(23, 59, 59, 999);
+
+  const dateToCheck = new Date(date);
+
+  return dateToCheck >= startOfWeek && dateToCheck <= endOfWeek;
+}
+
+async function createNowLog(habitId: number) {
+  await prisma.habitLog.create({
+    data: {
+      habitId,
+    },
+  });
+}
+
+async function getAllLogs(habitId: number) {
+  return await prisma.habitLog.findMany({
+    where: { habitId },
+  });
 }
 
 export async function getHabitLogs(habit: Habit) {
   const habitId = habit.id;
-  let logs = await prisma.habitLog.findMany({
-    where: { habitId },
-  });
+  let logs = await getAllLogs(habitId);
   const lastLog = logs.length > 0 ? logs[logs.length - 1] : false;
   if (habit.frequency === "DAILY") {
-    if (!lastLog || !isSameDay(lastLog.date, new Date())) {
-      await prisma.habitLog.create({
-        data: {
-          habitId,
-        },
-      });
-      logs = await prisma.habitLog.findMany({
-        where: { habitId },
-      });
+    if (!lastLog || !isSameDay(lastLog.date)) {
+      await createNowLog(habitId);
+      logs = await getAllLogs(habitId);
+    }
+  } else if (habit.frequency === "WEEKLY") {
+    if (!lastLog || !isSameWeek(lastLog.date)) {
+      await createNowLog(habitId);
+      logs = await getAllLogs(habitId);
     }
   }
   return logs;

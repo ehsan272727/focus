@@ -142,6 +142,24 @@ export function HabitItem({ habit, openEditForm }: Props) {
             )}
           </div>
         )}
+        {habit.frequency === "WEEKLY" && (
+          <div className="flex flex-col gap-2">
+            <p className="font-bold text-primary">Every Week</p>
+            {lastLog && (
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => toggleHabitLog(lastLog)}
+                  className={`self-start flex justify-center items-center mt-1 w-6 h-6 md:w-7 md:h-7 border border-gray-400 rounded-full ${lastLog.completed ? "bg-green-700" : ""}`}
+                >
+                  {lastLog.completed && <Check size={20} color="#ffffff" />}
+                </button>
+                <div>
+                  {lastLog.completed ? "This Week is Done" : "This Week"}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

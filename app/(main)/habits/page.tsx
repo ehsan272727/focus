@@ -11,6 +11,7 @@ export default async function Habits() {
       where: {
         userId: session?.user?.id,
       },
+      orderBy: { createdAt: "desc" },
     });
   }
 

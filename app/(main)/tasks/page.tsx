@@ -12,6 +12,9 @@ export default async function Tasks() {
       where: {
         userId: session?.user?.id,
       },
+      orderBy: {
+        dueDate: "desc",
+      },
     });
   }
 

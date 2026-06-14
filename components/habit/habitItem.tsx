@@ -48,6 +48,7 @@ export function HabitItem({ habit, openEditForm }: Props) {
 
   useEffect(() => {
     getHabitLogs(habit).then((logs) => {
+      console.log(logs);
       setHabitLogs(logs);
     });
   }, [habit]);

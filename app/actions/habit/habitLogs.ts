@@ -31,9 +31,13 @@ function isSameWeek(date: Date) {
 }
 
 async function createNowLog(habitId: number) {
+  const normalizedDate = new Date();
+  normalizedDate.setHours(0, 0, 0, 0);
+
   await prisma.habitLog.create({
     data: {
       habitId,
+      date: normalizedDate,
     },
   });
 }

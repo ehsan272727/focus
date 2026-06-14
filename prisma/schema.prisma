@@ -98,8 +98,10 @@ model HabitLog {
   id Int @id @default(autoincrement())
   habit Habit @relation(fields: [habitId], references: [id], onDelete: Cascade)
   habitId Int 
-  date DateTime @default(now())
+  date DateTime
   completed Boolean @default(false)
+
+  @@unique([habitId, date])
 }
 
 

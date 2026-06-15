@@ -9,16 +9,19 @@ const daysOfTheWeek = ["Sun", "Mon", "Tue", "Wed", "Thur", "Fri", "Sat"];
 
 export function LogDayPicker({ logs, handleDaySelect }: Props) {
   return (
-    <div className="flex flex-col gap-2">
-      <ul className="flex gap-2">
+    <div>
+      <ul className="flex flex-wrap gap-2">
         {logs.map((logDay, index) => {
           const isCompleted = logDay.completed;
+          const todayNumber = new Date().getDay();
+          const dayNumber = logDay.date.getDay();
           const hasPassed = new Date().getDay() > logDay.date.getDay();
+          const isToday = todayNumber === dayNumber;
           return (
             <li key={index}>
               <button
                 onClick={() => handleDaySelect(logDay)}
-                className={`relative flex justify-center items-center p-3 w-9 h-9 rounded-full border ${isCompleted ? "border-primary" : hasPassed ? "border-red-600" : "border-black"}`}
+                className={`relative flex justify-center items-center p-3 w-9 h-9 rounded-full border ${isCompleted ? "border-primary" : isToday ? "border-blue-600 border-2" : hasPassed ? "border-red-600" : "border-black"}`}
               >
                 <span
                   className={`z-10 text-xs ${logDay.completed ? "text-white" : hasPassed ? "text-red-600" : "text-black"}`}

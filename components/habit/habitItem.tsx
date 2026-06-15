@@ -32,7 +32,6 @@ export function HabitItem({ habit, openEditForm }: Props) {
   const [isPending, startTransition] = useTransition();
 
   const handleToggleLog = (log: HabitLog) => {
-    console.log("start handle toggle");
     startTransition(async () => {
       await toggleHabitLog(log);
     });
@@ -174,7 +173,21 @@ export function HabitItem({ habit, openEditForm }: Props) {
         {habit.frequency === "CUSTOM" && (
           <div className="flex flex-col gap-2">
             <p className="font-bold text-primary">Every</p>
-            <LogDayPicker logs={habitLogs} handleDaySelect={handleToggleLog} />
+            {lastLog && !isPending ? (
+              habit.frequency === "CUSTOM" && (
+                <LogDayPicker
+                  logs={habitLogs}
+                  handleDaySelect={handleToggleLog}
+                />
+              )
+            ) : (
+              <div className="w-9 h-9">
+                <CircularProgress
+                  aria-label="updating log"
+                  className="w-10! h-10! md:w-12! md:h-12!"
+                />
+              </div>
+            )}
           </div>
         )}
       </div>

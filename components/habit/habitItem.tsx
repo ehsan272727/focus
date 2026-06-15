@@ -10,16 +10,7 @@ import { DeleteModal } from "./deleteModal";
 import { deleteHabit, toggleHabitLog } from "@/app/actions/habit";
 import { getHabitLogs } from "@/app/actions/habit";
 import CircularProgress from "@mui/material/CircularProgress";
-
-const daysOfTheWeek = [
-  { value: "S", name: "Sunday" },
-  { value: "M", name: "Monday" },
-  { value: "T", name: "Tuesday" },
-  { value: "W", name: "Wednesday" },
-  { value: "T", name: "Thursday" },
-  { value: "F", name: "Friday" },
-  { value: "S", name: "Saturday" },
-];
+import { LogDayPicker } from "./logDayPicker";
 
 interface Props {
   habit: Habit;
@@ -41,6 +32,7 @@ export function HabitItem({ habit, openEditForm }: Props) {
   const [isPending, startTransition] = useTransition();
 
   const handleToggleLog = (log: HabitLog) => {
+    console.log("start handle toggle");
     startTransition(async () => {
       await toggleHabitLog(log);
     });
@@ -48,7 +40,6 @@ export function HabitItem({ habit, openEditForm }: Props) {
 
   useEffect(() => {
     getHabitLogs(habit).then((logs) => {
-      console.log(logs);
       setHabitLogs(logs);
     });
   }, [habit]);
@@ -178,6 +169,12 @@ export function HabitItem({ habit, openEditForm }: Props) {
                 className="w-7! h-7! md:w-8! md:h-8!"
               />
             )}
+          </div>
+        )}
+        {habit.frequency === "CUSTOM" && (
+          <div className="flex flex-col gap-2">
+            <p className="font-bold text-primary">Every</p>
+            <LogDayPicker logs={habitLogs} handleDaySelect={handleToggleLog} />
           </div>
         )}
       </div>

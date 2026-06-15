@@ -42,11 +42,91 @@ async function createNowLog(habitId: number) {
   });
 }
 
+function getNormalizedWeekDays(): Date[] {
+  const current = new Date();
+  const dayOfWeek = current.getDay();
+  // Adjust so Monday is index 0, Sunday is index 6
+  const distanceToMonday = -dayOfWeek;
+
+  const monday = new Date(current);
+  monday.setDate(current.getDate() + distanceToMonday);
+
+  return Array.from({ length: 7 }, (_, i) => {
+    const day = new Date(monday);
+    day.setDate(monday.getDate() + i);
+    day.setHours(0, 0, 0, 0); // Normalize to UTC midnight for DB consistency
+    return day;
+  });
+}
+
+export async function getOrCreateWeeklyLogs(habit: Habit) {
+  const { id: habitId } = habit;
+  const weekDays = getNormalizedWeekDays();
+  const startOfWeek = weekDays[0];
+  const endOfWeek = weekDays[6];
+
+  // 1. Fetch existing logs for this week
+  const existingLogs = await prisma.habitLog.findMany({
+    where: {
+      habitId: habitId,
+      date: {
+        gte: startOfWeek,
+        lte: endOfWeek,
+      },
+    },
+  });
+
+  // 2. Identify which days are missing logs
+  const existingTimestamps = new Set(
+    existingLogs.map((log) => log.date.getTime()),
+  );
+
+  const missingDates = weekDays.filter((day) => {
+    const dayNumber = day.getDay(); // Returns 0 for Sunday, 1 for Monday, etc.
+
+    // Condition A: Is this day one of the target days?
+    const isTargetDay = habit.days.includes(dayNumber);
+
+    // Condition B: Is there a missing log for this day?
+    const isMissingLog = !existingTimestamps.has(day.getTime());
+
+    return isTargetDay && isMissingLog;
+  });
+
+  // 3. If there are missing logs, create them using a transaction
+  if (missingDates.length > 0) {
+    const dataToInsert = missingDates.map((date) => ({
+      habitId: habitId,
+      date: date,
+      completed: false, // Default state
+    }));
+
+    await prisma.habitLog.createMany({
+      data: dataToInsert,
+      skipDuplicates: true, // Safeguard against race conditions
+    });
+
+    // Fetch the full list again now that it's complete
+    return await prisma.habitLog.findMany({
+      where: {
+        habitId: habitId,
+        date: { gte: startOfWeek, lte: endOfWeek },
+      },
+      orderBy: { date: "asc" },
+    });
+  }
+
+  // If nothing was missing, just return the sorted logs
+  return existingLogs.sort((a, b) => a.date.getTime() - b.date.getTime());
+}
+
 async function getAllLogs(habitId: number) {
   return await prisma.habitLog.findMany({
     where: { habitId },
   });
 }
+
+// Main Function
 
 export async function getHabitLogs(habit: Habit) {
   const habitId = habit.id;
@@ -62,6 +142,8 @@ export async function getHabitLogs(habit: Habit) {
       await createNowLog(habitId);
       logs = await getAllLogs(habitId);
     }
+  } else if (habit.frequency === "CUSTOM") {
+    logs = await getOrCreateWeeklyLogs(habit);
   }
   return logs;
 }

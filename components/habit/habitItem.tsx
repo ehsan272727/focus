@@ -29,7 +29,9 @@ export function HabitItem({ habit, openEditForm }: Props) {
   const [habitLogs, setHabitLogs] = useState<HabitLog[]>([]);
   const lastLog = habitLogs.length > 0 ? habitLogs.at(-1) : false;
 
-  const [isPending, startTransition] = useTransition();
+  const [isTransitioning, startTransition] = useTransition();
+
+  const isPending = !lastLog || isTransitioning;
 
   const handleToggleLog = (log: HabitLog) => {
     startTransition(async () => {
@@ -129,7 +131,7 @@ export function HabitItem({ habit, openEditForm }: Props) {
         {habit.frequency === "DAILY" && (
           <div className="flex flex-col gap-2">
             <p className="font-bold text-primary">Every Day</p>
-            {lastLog && !isPending ? (
+            {!isPending ? (
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => handleToggleLog(lastLog)}
@@ -150,7 +152,7 @@ export function HabitItem({ habit, openEditForm }: Props) {
         {habit.frequency === "WEEKLY" && (
           <div className="flex flex-col gap-2">
             <p className="font-bold text-primary">Every Week</p>
-            {lastLog && !isPending ? (
+            {!isPending ? (
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => handleToggleLog(lastLog)}
@@ -173,7 +175,7 @@ export function HabitItem({ habit, openEditForm }: Props) {
         {habit.frequency === "CUSTOM" && (
           <div className="flex flex-col gap-2">
             <p className="font-bold text-primary">Every</p>
-            {lastLog && !isPending ? (
+            {!isPending ? (
               habit.frequency === "CUSTOM" && (
                 <LogDayPicker
                   logs={habitLogs}

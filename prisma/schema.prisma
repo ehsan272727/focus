@@ -99,9 +99,11 @@ model HabitLog {
   habit Habit @relation(fields: [habitId], references: [id], onDelete: Cascade)
   habitId Int 
   date DateTime
+  weekday Int 
   completed Boolean @default(false)
 
   @@unique([habitId, date])
+  @@index([weekday])
 }
 
 

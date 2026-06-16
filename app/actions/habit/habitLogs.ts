@@ -124,6 +124,9 @@ export async function getOrCreateWeeklyLogs(habit: Habit) {
 async function getAllLogs(habitId: number) {
   return await prisma.habitLog.findMany({
     where: { habitId },
+    orderBy: {
+      date: "asc",
+    },
   });
 }
 

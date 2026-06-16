@@ -14,12 +14,15 @@ function isSameDay(date: Date) {
   );
 }
 
-function isSameWeek(date: Date) {
-  const now = new Date();
-
-  const startOfWeek = new Date(now);
-  startOfWeek.setDate(now.getDate() - now.getDay());
+function getStartOfWeek(date = new Date()) {
+  const startOfWeek = new Date(date);
+  startOfWeek.setDate(date.getDate() - date.getDay());
   startOfWeek.setHours(0, 0, 0, 0);
+  return startOfWeek;
+}
+
+function isSameWeek(date: Date) {
+  const startOfWeek = getStartOfWeek();
 
   const endOfWeek = new Date(startOfWeek);
   endOfWeek.setDate(startOfWeek.getDate() + 6);
@@ -30,13 +33,13 @@ function isSameWeek(date: Date) {
   return dateToCheck >= startOfWeek && dateToCheck <= endOfWeek;
 }
 
-async function createNowLog(habitId: number) {
+async function createNowLog(habit: Habit) {
   const normalizedDate = new Date();
   normalizedDate.setHours(0, 0, 0, 0);
 
   await prisma.habitLog.create({
     data: {
-      habitId,
+      habitId: habit.id,
       date: normalizedDate,
     },
   });

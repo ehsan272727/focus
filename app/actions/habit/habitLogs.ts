@@ -6,7 +6,6 @@ import { revalidatePath } from "next/cache";
 
 function isSameDay(date: Date) {
   const now = new Date();
-
   return (
     date.getFullYear() === now.getFullYear() &&
     date.getMonth() === now.getMonth() &&
@@ -33,13 +32,13 @@ function isSameWeek(date: Date) {
   return dateToCheck >= startOfWeek && dateToCheck <= endOfWeek;
 }
 
-async function createNowLog(habit: Habit) {
+async function createNowLog(habitId: number) {
   const normalizedDate = new Date();
   normalizedDate.setHours(0, 0, 0, 0);
 
   await prisma.habitLog.create({
     data: {
-      habitId: habit.id,
+      habitId,
       date: normalizedDate,
     },
   });
@@ -48,16 +47,15 @@ async function createNowLog(habit: Habit) {
 function getNormalizedWeekDays(): Date[] {
   const current = new Date();
   const dayOfWeek = current.getDay();
-  // Adjust so Monday is index 0, Sunday is index 6
-  const distanceToMonday = -dayOfWeek;
+  const distanceToSunday = -dayOfWeek;
 
-  const monday = new Date(current);
-  monday.setDate(current.getDate() + distanceToMonday);
+  const sunday = new Date(current);
+  sunday.setDate(current.getDate() + distanceToSunday);
 
   return Array.from({ length: 7 }, (_, i) => {
-    const day = new Date(monday);
-    day.setDate(monday.getDate() + i);
-    day.setHours(0, 0, 0, 0); // Normalize to UTC midnight for DB consistency
+    const day = new Date(sunday);
+    day.setDate(sunday.getDate() + i);
+    day.setHours(0, 0, 0, 0);
     return day;
   });
 }

@@ -40,6 +40,7 @@ async function createNowLog(habitId: number) {
     data: {
       habitId,
       date: normalizedDate,
+      weekday: normalizedDate.getDay(),
     },
   });
 }
@@ -70,6 +71,7 @@ export async function getOrCreateWeeklyLogs(habit: Habit) {
   const existingLogs = await prisma.habitLog.findMany({
     where: {
       habitId: habitId,
+      weekday: { in: habit.days },
       date: {
         gte: startOfWeek,
         lte: endOfWeek,
@@ -99,7 +101,8 @@ export async function getOrCreateWeeklyLogs(habit: Habit) {
     const dataToInsert = missingDates.map((date) => ({
       habitId: habitId,
       date: date,
-      completed: false, // Default state
+      weekday: date.getDay(),
+      completed: false,
     }));
 
     await prisma.habitLog.createMany({
@@ -111,6 +114,7 @@ export async function getOrCreateWeeklyLogs(habit: Habit) {
     return await prisma.habitLog.findMany({
       where: {
         habitId: habitId,
+        weekday: { in: habit.days },
         date: { gte: startOfWeek, lte: endOfWeek },
       },
       orderBy: { date: "asc" },
@@ -121,9 +125,9 @@ export async function getOrCreateWeeklyLogs(habit: Habit) {
   return existingLogs.sort((a, b) => a.date.getTime() - b.date.getTime());
 }
 
-async function getAllLogs(habitId: number) {
+async function getAllLogs(habit: Habit) {
   return await prisma.habitLog.findMany({
-    where: { habitId },
+    where: { habitId: habit.id, weekday: { in: habit.days } },
     orderBy: {
       date: "asc",
     },
@@ -134,17 +138,17 @@ async function getAllLogs(habitId: number) {
 
 export async function getHabitLogs(habit: Habit) {
   const habitId = habit.id;
-  let logs = await getAllLogs(habitId);
+  let logs = await getAllLogs(habit);
   const lastLog = logs.length > 0 ? logs[logs.length - 1] : false;
   if (habit.frequency === "DAILY") {
     if (!lastLog || !isSameDay(lastLog.date)) {
       await createNowLog(habitId);
-      logs = await getAllLogs(habitId);
+      logs = await getAllLogs(habit);
     }
   } else if (habit.frequency === "WEEKLY") {
     if (!lastLog || !isSameWeek(lastLog.date)) {
       await createNowLog(habitId);
-      logs = await getAllLogs(habitId);
+      logs = await getAllLogs(habit);
     }
   } else if (habit.frequency === "CUSTOM") {
     logs = await getOrCreateWeeklyLogs(habit);

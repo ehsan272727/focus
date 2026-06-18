@@ -2,13 +2,12 @@
 
 import { Task } from "@/prisma/generated/client";
 import { Check, EllipsisVertical, Pencil, Trash } from "lucide-react";
-import { toggleTaskComplete } from "./toggleComplete";
 import Button from "@mui/material/Button";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import { MouseEvent, useId, useState } from "react";
 import { DeleteModal } from "./deleteModal";
-import { deleteTask } from "@/app/actions/task";
+import { deleteTask, toggleTaskComplete } from "@/app/actions/task";
 
 const MONTHS = [
   "January",

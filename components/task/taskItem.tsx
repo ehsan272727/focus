@@ -43,7 +43,7 @@ export function TaskItem({ task, openEditForm }: Props) {
   };
 
   const toggleComplete = () => {
-    toggleTaskComplete(task);
+    toggleTaskComplete(task, "/tasks");
   };
 
   const handleCloseModal = () => {

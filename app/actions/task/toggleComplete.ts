@@ -4,10 +4,7 @@ import { Task } from "@/prisma/generated/client";
 import { prisma } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 
-export const toggleTaskComplete = async (
-  task: Task,
-  path: string = "/tasks",
-) => {
+export const toggleTaskComplete = async (task: Task, path?: string) => {
   "use server";
 
   const completedAt = task.completed ? null : new Date();
@@ -17,5 +14,7 @@ export const toggleTaskComplete = async (
     data: { ...task, completedAt, completed: !task.completed },
   });
 
-  revalidatePath(path);
+  if (path) {
+    revalidatePath(path);
+  }
 };

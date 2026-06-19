@@ -21,5 +21,8 @@ export async function getTodayTasks({
         lte: endOfToday,
       },
     },
+    orderBy: {
+      createdAt: "asc",
+    },
   });
 }

@@ -3,35 +3,63 @@
 import { getTodayTasks } from "@/app/actions/overview";
 import { Task } from "@/prisma/generated/client";
 import { Check } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useOptimistic, useState, useTransition } from "react";
 import Link from "next/link";
 import { toggleTaskComplete } from "@/app/actions/task";
-import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 
 interface Props {
   userId: string;
 }
 
 export function TaskOverview({ userId }: Props) {
-  const [tasks, setTasks] = useState<Task[] | null>(null);
-  const totalTasks = tasks?.length || 0;
-  const completedTasks = tasks?.filter((task) => task.completed).length || 0;
+  const [tasks, setTasks] = useState<Task[]>([]);
+  const [optimisticTasks, toggleOptimistic] = useOptimistic(
+    tasks,
+    (currTasks: Task[], taskId: number) =>
+      currTasks?.map((task) =>
+        task.id === taskId ? { ...task, completed: !task.completed } : task,
+      ),
+  );
+  const [isPending, startTransition] = useTransition();
+  const totalTasks = optimisticTasks?.length || 0;
+  const completedTasks =
+    optimisticTasks?.filter((task) => task.completed).length || 0;
 
-  const router = useRouter();
-
-  useEffect(() => {
+  const fetchTasks = () => {
     const startOfToday = new Date();
     startOfToday.setHours(0, 0, 0, 0);
 
     const endOfToday = new Date();
     endOfToday.setHours(23, 59, 59, 999);
-    getTodayTasks({ userId, startOfToday, endOfToday }).then((tasks) =>
-      setTasks(tasks),
-    );
+    getTodayTasks({ userId, startOfToday, endOfToday }).then((tasks) => {
+      setTasks(tasks || []);
+    });
+  };
+
+  useEffect(() => {
+    fetchTasks();
   }, [userId]);
 
+  function handleToggleClick(task: Task) {
+    startTransition(async () => {
+      toggleOptimistic(task.id);
+
+      try {
+        await toggleTaskComplete(task);
+      } catch (error) {
+        toggleOptimistic(task.id);
+        fetchTasks();
+        toast.error("An error happened");
+        return;
+      }
+
+      fetchTasks();
+    });
+  }
+
   return (
-    <div>
+    <div className="max-w-96 flex flex-col gap-3">
       <div className="max-w-fit flex gap-3 p-2 shadow-sm border border-gray-200 rounded-md">
         <div>
           <h2 className="font-bold">completed Tasks for today</h2>
@@ -50,13 +78,11 @@ export function TaskOverview({ userId }: Props) {
             <Link href="">View all</Link>
           </div>
           <div>
-            <ul>
-              {tasks?.map((task) => (
+            <ul className="flex flex-col gap-3">
+              {optimisticTasks.map((task) => (
                 <li key={task.id} className="flex items-center gap-3">
                   <button
-                    onClick={() => {
-                      toggleTaskComplete(task);
-                    }}
+                    onClick={() => handleToggleClick(task)}
                     className={`self-start flex justify-center items-center mt-1 w-6 h-6 md:w-7 md:h-7 border border-gray-400 rounded-full ${task.completed ? "bg-green-700" : ""}`}
                   >
                     {task.completed && <Check size={20} color="#ffffff" />}

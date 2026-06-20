@@ -1,4 +1,5 @@
 import { TaskOverview } from "@/components";
+import { HabitOverview } from "@/components/overview/habitOverview";
 import { auth } from "@/lib/auth";
 
 export default async function Home() {
@@ -9,8 +10,9 @@ export default async function Home() {
   }
 
   return (
-    <div className="">
+    <div className="container flex flex-col gap-4 md:flex-row">
       <TaskOverview userId={session?.user?.id} />
+      <HabitOverview userId={session?.user?.id} />
     </div>
   );
 }

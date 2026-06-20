@@ -21,7 +21,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={roboto.variable}>
-      <body className="container h-svh md:flex md:flex-row-reverse">
+      <body className="h-svh md:flex md:flex-row-reverse">
         <SessionProvider>
           <AppRouterCacheProvider options={{ enableCssLayer: true }}>
             <ThemeProvider theme={theme}>

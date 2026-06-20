@@ -74,7 +74,7 @@ export function TaskOverview({ userId }: Props) {
       <div className="p-2.5 rounded-md shadow-md border border-gray-200">
         <div className="flex flex-col gap-2.5">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold">Today&apos;s Tasks</h2>
+            <h2 className="text-lg font-bold">Today Tasks</h2>
             <Link href="/tasks">View all</Link>
           </div>
           <div>

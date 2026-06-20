@@ -75,10 +75,10 @@ export function TaskOverview({ userId }: Props) {
         <div className="flex flex-col gap-2.5">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-bold">Today&apos;s Tasks</h2>
-            <Link href="">View all</Link>
+            <Link href="/tasks">View all</Link>
           </div>
           <div>
-            <ul className="flex flex-col gap-3">
+            <ul className="max-h-40 overflow-y-auto flex flex-col gap-3">
               {optimisticTasks.map((task) => (
                 <li key={task.id} className="flex items-center gap-3">
                   <button

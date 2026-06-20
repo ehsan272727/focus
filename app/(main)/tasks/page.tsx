@@ -13,7 +13,7 @@ export default async function Tasks() {
         userId: session?.user?.id,
       },
       orderBy: {
-        dueDate: "desc",
+        dueDate: "asc",
       },
     });
   }

@@ -29,6 +29,21 @@ interface Props {
   openEditForm: (task: Task) => void;
 }
 
+function isToday(date: Date) {
+  const now = new Date();
+  return (
+    date.getFullYear() === now.getFullYear() &&
+    date.getMonth() === now.getMonth() &&
+    date.getDate() === now.getDate()
+  );
+}
+
+function isTomorrow(date: Date) {
+  const d1 = new Date(date);
+  d1.setDate(d1.getDate() - 1);
+  return isToday(d1);
+}
+
 export function TaskItem({ task, openEditForm }: Props) {
   const id = useId();
   const buttonId = `${id}-button`;
@@ -39,6 +54,11 @@ export function TaskItem({ task, openEditForm }: Props) {
   const [isConfirmModalOpen, setIsConfirmModalOpen] = useState<boolean>(false);
 
   const formatTime = (date: Date) => {
+    if (isToday(date)) {
+      return "Today";
+    } else if (isTomorrow(date)) {
+      return "Tomorrow";
+    }
     return `${date.getDate()} ${MONTHS[date.getMonth()]} ${date.getFullYear()}`;
   };
 

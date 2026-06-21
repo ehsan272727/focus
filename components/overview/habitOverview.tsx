@@ -27,7 +27,7 @@ export function HabitOverview({ userId }: Props) {
   }, [userId]);
 
   return (
-    <div className="max-w-96 flex-1 flex flex-col gap-3">
+    <div className="md:max-w-96 flex-1">
       <div className="flex flex-col gap-3 p-2.5 rounded-md shadow-md border border-gray-200">
         <div className="flex justify-between">
           <h2 className="lg:text-lg font-bold">Today Habits</h2>

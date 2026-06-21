@@ -59,11 +59,11 @@ export function TaskOverview({ userId }: Props) {
   }
 
   return (
-    <div className="max-w-96 flex-1 flex flex-col gap-3">
+    <div className="md:max-w-96 flex-1">
       <div className="p-2.5 rounded-md shadow-md border border-gray-200">
         <div className="flex flex-col gap-2.5">
           <div className="flex justify-between">
-            <h2 className="lg:text-lg font-bold">Today Habits</h2>
+            <h2 className="lg:text-lg font-bold">Today Tasks</h2>
             <Link href="/habits" className="group flex items-center gap-1">
               <span className="transition-transform ease-out translate-x-5 group-hover:-translate-x-0.5">
                 View all

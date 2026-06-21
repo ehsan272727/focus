@@ -10,7 +10,7 @@ export default async function Home() {
   }
 
   return (
-    <div className="container flex flex-col gap-4 md:flex-row">
+    <div className="container flex flex-col gap-4 md:flex-row md:justify-evenly">
       <TaskOverview userId={session?.user?.id} />
       <HabitOverview userId={session?.user?.id} />
     </div>

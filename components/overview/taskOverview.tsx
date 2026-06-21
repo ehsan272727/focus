@@ -2,7 +2,7 @@
 
 import { getTodayTasks } from "@/app/actions/overview";
 import { Task } from "@/prisma/generated/client";
-import { Check } from "lucide-react";
+import { Check, MoveRight } from "lucide-react";
 import { useEffect, useOptimistic, useState, useTransition } from "react";
 import Link from "next/link";
 import { toggleTaskComplete } from "@/app/actions/task";
@@ -59,23 +59,17 @@ export function TaskOverview({ userId }: Props) {
   }
 
   return (
-    <div className="max-w-96 flex flex-col gap-3">
-      <div className="max-w-fit flex gap-3 p-2 shadow-sm border border-gray-200 rounded-md">
-        <div>
-          <h2 className="font-bold">completed Tasks for today</h2>
-          <div>
-            {completedTasks} of {totalTasks} Tasks
-          </div>
-        </div>
-        <div className="w-10 h-10 flex justify-center items-center rounded-full bg-green-600">
-          <Check className="text-white size-8" />
-        </div>
-      </div>
+    <div className="max-w-96 flex-1 flex flex-col gap-3">
       <div className="p-2.5 rounded-md shadow-md border border-gray-200">
         <div className="flex flex-col gap-2.5">
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold">Today Tasks</h2>
-            <Link href="/tasks">View all</Link>
+          <div className="flex justify-between">
+            <h2 className="lg:text-lg font-bold">Today Habits</h2>
+            <Link href="/habits" className="group flex items-center gap-1">
+              <span className="transition-transform ease-out translate-x-5 group-hover:-translate-x-0.5">
+                View all
+              </span>
+              <MoveRight className="transition-[opacity,transform] ease-out  size-4 translate-x-0.5 opacity-0 group-hover:opacity-100 group-hover:-translate-x-0.5" />
+            </Link>
           </div>
           <div>
             <ul className="max-h-40 overflow-y-auto flex flex-col gap-3">

@@ -6,6 +6,8 @@ import { Roboto } from "next/font/google";
 import { ThemeProvider } from "@mui/material/styles";
 import theme from "@/app/theme";
 import { Toaster } from "react-hot-toast";
+import { auth } from "@/lib/auth";
+import { SignOptions } from "@/components";
 
 const roboto = Roboto({
   weight: ["300", "400", "500", "700"],
@@ -14,11 +16,12 @@ const roboto = Roboto({
   variable: "--font-roboto",
 });
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const session = await auth();
   return (
     <html lang="en" className={roboto.variable}>
       <body className="h-svh md:flex md:flex-row-reverse">
@@ -30,7 +33,9 @@ export default function RootLayout({
                   position: "top-center",
                 }}
               />
-              <main className="w-full p-2 pb-20">{children}</main>
+              <main className="w-full p-2 pb-20">
+                {session ? children : <SignOptions />}
+              </main>
               <Navbar />
             </ThemeProvider>
           </AppRouterCacheProvider>

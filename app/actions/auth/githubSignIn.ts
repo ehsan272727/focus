@@ -1,6 +1,6 @@
 "use server";
 import { signIn } from "@/lib/auth";
 
-export async function signInHandler() {
+export async function githubSignIn() {
   await signIn("github", { redirectTo: "/" });
 }

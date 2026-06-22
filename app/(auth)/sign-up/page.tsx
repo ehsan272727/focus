@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { signUpHandler } from "./action";
+import { signUpHandler } from "@/app/actions/auth";
 import { useState } from "react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";

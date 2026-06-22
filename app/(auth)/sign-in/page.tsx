@@ -2,7 +2,7 @@
 import { GithubButton } from "@/components";
 import Link from "next/link";
 import { useState } from "react";
-import { signInHandler } from "./action";
+import { signInHandler } from "@/app/actions/auth";
 
 export default function SignIn() {
   const [error, setError] = useState<string | null>(null);

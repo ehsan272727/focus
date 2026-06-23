@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { NavItemTypes, NavLinkTypes } from "./types";
 import { Session } from "next-auth";
 import { truncate } from "@/lib/format";
+import { clsx } from "clsx";
 
 interface Props {
   selected: NavItemTypes;
@@ -15,8 +16,6 @@ interface Props {
 
 export function MobileNav({ session, selected, changeNav }: Props) {
   const router = useRouter();
-
-  const ICON_COLOR = "#8a0194";
 
   function handleSelect(name: NavItemTypes, link: NavLinkTypes) {
     router.push(link);
@@ -32,14 +31,13 @@ export function MobileNav({ session, selected, changeNav }: Props) {
             onClick={(e) => e.preventDefault()}
             className="flex flex-col items-center gap-1"
           >
-            {selected === "overview" ? (
-              <House fill={ICON_COLOR} color={ICON_COLOR} />
-            ) : (
-              <House />
-            )}
-            <span
-              className={`${selected === "overview" ? "text-fuchsia-800" : ""}`}
-            >
+            <House
+              className={clsx(
+                selected === "overview" && "text-primary fill-primary",
+              )}
+            />
+
+            <span className={clsx(selected === "overview" && "text-primary")}>
               Overview
             </span>
           </Link>
@@ -50,14 +48,12 @@ export function MobileNav({ session, selected, changeNav }: Props) {
             onClick={(e) => e.preventDefault()}
             className="flex flex-col items-center gap-1"
           >
-            {selected === "tasks" ? (
-              <ClipboardList fill={ICON_COLOR} color={ICON_COLOR} />
-            ) : (
-              <ClipboardList />
-            )}
-            <span
-              className={`${selected === "tasks" ? "text-fuchsia-800" : ""}`}
-            >
+            <ClipboardList
+              className={clsx(
+                selected === "tasks" && "text-primary fill-primary",
+              )}
+            />
+            <span className={clsx(selected === "tasks" && "text-primary")}>
               Tasks
             </span>
           </Link>
@@ -68,14 +64,13 @@ export function MobileNav({ session, selected, changeNav }: Props) {
             onClick={(e) => e.preventDefault()}
             className="flex flex-col items-center gap-1"
           >
-            {selected === "habits" ? (
-              <Apple fill={ICON_COLOR} color={ICON_COLOR} />
-            ) : (
-              <Apple />
-            )}
-            <span
-              className={`${selected === "habits" ? "text-fuchsia-800" : ""}`}
-            >
+            <Apple
+              className={clsx(
+                selected === "habits" && "text-primary fill-primary",
+              )}
+            />
+
+            <span className={clsx(selected === "habits" && "text-primary")}>
               Habits
             </span>
           </Link>

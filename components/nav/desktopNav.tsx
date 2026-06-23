@@ -1,11 +1,11 @@
 "use client";
 
-import { Apple, ClipboardList, House, User } from "lucide-react";
+import { Apple, ClipboardList, House, LogIn, User } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { NavItemTypes, NavLinkTypes } from "./types";
 import { Session } from "next-auth";
-import { SignOptions } from "@/components";
+import { clsx } from "clsx";
 
 interface Props {
   selected: NavItemTypes;
@@ -15,8 +15,6 @@ interface Props {
 
 export function DesktopNav({ session, selected, changeNav }: Props) {
   const router = useRouter();
-
-  const ICON_COLOR = "#8a0194";
 
   function handleSelect(name: NavItemTypes, link: NavLinkTypes) {
     router.push(link);
@@ -35,14 +33,12 @@ export function DesktopNav({ session, selected, changeNav }: Props) {
             onClick={(e) => e.preventDefault()}
             className="flex gap-3"
           >
-            {selected === "overview" ? (
-              <House fill={ICON_COLOR} color={ICON_COLOR} />
-            ) : (
-              <House />
-            )}
-            <span
-              className={`${selected === "overview" ? "text-fuchsia-800" : ""}`}
-            >
+            <House
+              className={clsx(
+                selected === "overview" && "text-primary fill-primary",
+              )}
+            />
+            <span className={clsx(selected === "overview" && "text-primary")}>
               Overview
             </span>
           </Link>
@@ -56,14 +52,13 @@ export function DesktopNav({ session, selected, changeNav }: Props) {
             onClick={(e) => e.preventDefault()}
             className="flex gap-3"
           >
-            {selected === "tasks" ? (
-              <ClipboardList fill={ICON_COLOR} color={ICON_COLOR} />
-            ) : (
-              <ClipboardList />
-            )}
-            <span
-              className={`${selected === "tasks" ? "text-fuchsia-800" : ""}`}
-            >
+            <ClipboardList
+              className={clsx(
+                selected === "tasks" && "text-primary fill-primary",
+              )}
+            />
+
+            <span className={clsx(selected === "tasks" && "text-primary")}>
               Tasks
             </span>
           </Link>
@@ -77,19 +72,32 @@ export function DesktopNav({ session, selected, changeNav }: Props) {
             onClick={(e) => e.preventDefault()}
             className="flex gap-3"
           >
-            {selected === "habits" ? (
-              <Apple fill={ICON_COLOR} color={ICON_COLOR} />
-            ) : (
-              <Apple />
-            )}
-            <span
-              className={`${selected === "habits" ? "text-fuchsia-800" : ""}`}
-            >
+            <Apple
+              className={clsx(
+                selected === "habits" && "text-primary fill-primary",
+              )}
+            />
+
+            <span className={clsx(selected === "habits" && "text-primary")}>
               Habits
             </span>
           </Link>
         </li>
-        {!session && <SignOptions />}
+        {!session && (
+          <li
+            onClick={() => handleSelect("sign-in", "/sign-in")}
+            className="px-2 py-2.5 rounded-lg"
+          >
+            <Link
+              href="/sign-in"
+              onClick={(e) => e.preventDefault()}
+              className="flex gap-3"
+            >
+              <LogIn />
+              Sign in
+            </Link>
+          </li>
+        )}
         {session && session.user && (
           <li
             onClick={() => handleSelect("profile", "/profile")}

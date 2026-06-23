@@ -1,11 +1,11 @@
 "use client";
 
-import { Apple, ClipboardList, House, LogIn, User } from "lucide-react";
+import { Apple, ClipboardList, House, User } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { NavItemTypes, NavLinkTypes } from "./types";
 import { Session } from "next-auth";
-import { truncate } from "@/lib/format";
+import { SignOptions } from "@/components";
 
 interface Props {
   selected: NavItemTypes;
@@ -89,21 +89,7 @@ export function DesktopNav({ session, selected, changeNav }: Props) {
             </span>
           </Link>
         </li>
-        {!session && (
-          <li
-            onClick={() => handleSelect("sign-in", "/sign-in")}
-            className="px-2 py-2.5 rounded-lg"
-          >
-            <Link
-              href="/sign-in"
-              onClick={(e) => e.preventDefault()}
-              className="flex gap-3"
-            >
-              <LogIn />
-              Sign in
-            </Link>
-          </li>
-        )}
+        {!session && <SignOptions />}
         {session && session.user && (
           <li
             onClick={() => handleSelect("profile", "/profile")}

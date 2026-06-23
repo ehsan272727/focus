@@ -114,8 +114,12 @@ export function DesktopNav({ session, selected, changeNav }: Props) {
               onClick={(e) => e.preventDefault()}
               className="flex gap-3"
             >
-              <User />
-              {truncate(session.user.name!.toUpperCase(), 10)}
+              <div>
+                <User />
+              </div>
+              <span className="truncate">
+                {session.user.name?.toUpperCase()}
+              </span>
             </Link>
           </li>
         )}

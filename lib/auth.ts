@@ -12,6 +12,11 @@ export const { auth, handlers, signIn } = NextAuth({
     GitHub({
       clientId: process.env["GITHUB_ID"],
       clientSecret: process.env["GITHUB_SECRET"],
+      authorization: {
+        params: {
+          prompt: "select_account",
+        },
+      },
     }),
     Credentials({
       credentials: {

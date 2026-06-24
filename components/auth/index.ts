@@ -1,1 +1,2 @@
-export * from "./github-button";
+export * from "./githubButton";
+export * from "./googleButton";

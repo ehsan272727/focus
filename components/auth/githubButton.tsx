@@ -1,13 +1,13 @@
 import { githubSignIn } from "@/app/actions/auth";
-import GitHubIcon from "@mui/icons-material/GitHub";
+import { GitHubIcon } from "@/public/icons";
 
 export function GithubButton() {
   return (
     <button
       onClick={githubSignIn}
-      className="flex justify-center items-center gap-2 px-2.5 py-2 rounded-md bg-gray-100"
+      className="flex justify-center items-center gap-3 px-4 py-2.5 border rounded-full cursor-pointer"
     >
-      <GitHubIcon />
+      <GitHubIcon className="w-5 h-5" />
       <span>Continue with GitHub</span>
     </button>
   );

@@ -1,5 +1,5 @@
 "use client";
-import { GithubButton } from "@/components";
+import { GithubButton, GoogleButton } from "@/components";
 import Link from "next/link";
 import { useState } from "react";
 import { signInHandler } from "@/app/actions/auth";
@@ -19,6 +19,7 @@ export default function SignIn() {
   return (
     <div className="flex justify-center items-center">
       <div className="p-3 flex flex-col items-center gap-4 rounded-md border border-gray-400">
+        <GoogleButton />
         <GithubButton />
         <form action={handleSubmit}>
           <div className="flex flex-col gap-4">

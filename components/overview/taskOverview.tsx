@@ -22,9 +22,6 @@ export function TaskOverview({ userId }: Props) {
       ),
   );
   const [isPending, startTransition] = useTransition();
-  const totalTasks = optimisticTasks?.length || 0;
-  const completedTasks =
-    optimisticTasks?.filter((task) => task.completed).length || 0;
 
   const fetchTasks = () => {
     const startOfToday = new Date();

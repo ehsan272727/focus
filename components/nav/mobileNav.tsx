@@ -89,11 +89,15 @@ export function MobileNav({ session, selected, changeNav }: Props) {
         )}
         {session && session.user && (
           <li
-            className="flex flex-col items-center font-bold p-1 rounded-md bg-gray-100"
+            className="flex flex-col items-center px-1 py-0.5  rounded-md bg-gray-100"
             onClick={() => handleSelect("profile", "/profile")}
           >
             <User />
-            <Link href="/" onClick={(e) => e.preventDefault()}>
+            <Link
+              href="/"
+              onClick={(e) => e.preventDefault()}
+              className="truncate"
+            >
               {truncate(session.user.name!.toUpperCase(), 6)}
             </Link>
           </li>

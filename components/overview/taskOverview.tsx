@@ -38,12 +38,12 @@ export function TaskOverview({ userId }: Props) {
     fetchTasks();
   }, [userId]);
 
-  function handleToggleClick(task: Task) {
+  function handleToggleClick(task: Task, index: number) {
     startTransition(async () => {
       toggleOptimistic(task.id);
 
       try {
-        await toggleTaskComplete(task);
+        await toggleTaskComplete(task.id, !optimisticTasks[index].completed);
       } catch (error) {
         toggleOptimistic(task.id);
         fetchTasks();
@@ -70,10 +70,10 @@ export function TaskOverview({ userId }: Props) {
           </div>
           <div>
             <ul className="max-h-40 overflow-y-auto flex flex-col gap-3">
-              {optimisticTasks.map((task) => (
+              {optimisticTasks.map((task, index) => (
                 <li key={task.id} className="flex items-center gap-3">
                   <button
-                    onClick={() => handleToggleClick(task)}
+                    onClick={() => handleToggleClick(task, index)}
                     className={`self-start flex justify-center items-center mt-1 w-6 h-6 md:w-7 md:h-7 border border-gray-400 rounded-full ${task.completed ? "bg-green-700" : ""}`}
                   >
                     {task.completed && <Check size={20} color="#ffffff" />}

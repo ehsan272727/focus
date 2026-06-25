@@ -1,15 +1,18 @@
 "use server";
 
-import { Task } from "@/prisma/generated/client";
 import { prisma } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 
-export const toggleTaskComplete = async (task: Task, path?: string) => {
-  const completedAt = task.completed ? null : new Date();
+export const toggleTaskComplete = async (
+  taskId: number,
+  taskCompleted: boolean,
+  path?: string,
+) => {
+  const completedAt = taskCompleted ? new Date() : null;
 
   await prisma.task.update({
-    where: { id: task.id },
-    data: { ...task, completedAt, completed: !task.completed },
+    where: { id: taskId },
+    data: { completedAt, completed: taskCompleted },
   });
 
   if (path) {

@@ -36,16 +36,25 @@ export function TasksClient({ tasks }: Props) {
   const [isPending, startTransition] = useTransition();
 
   function handleTaskUpdate(task: Task, newData: Partial<Task>) {
-    startTransition(async () => {
-      updateOptimistic({ targetTask: task, data: newData });
+    const taskUpdatePromise = new Promise(async (resolve, reject) => {
+      // 2. Kick off the low-priority React transition inside the executor
+      startTransition(async () => {
+        updateOptimistic({ targetTask: task, data: newData });
+        try {
+          await updateTask({ task, newData, path: "/tasks" });
+          resolve(true);
+        } catch (error) {
+          updateOptimistic({ targetTask: task, data: task });
+          reject(error);
+        }
+      });
+    });
 
-      try {
-        await updateTask({ task, newData, path: "/tasks" });
-        toast.success("UPDATED Task");
-      } catch {
-        updateOptimistic({ targetTask: task, data: task });
-        toast.error("An error happened");
-      }
+    // 3. Feed the high-priority outer promise to react-hot-toast
+    toast.promise(taskUpdatePromise, {
+      loading: "Updating Task",
+      success: "Task Updated",
+      error: "An error happened",
     });
   }
 

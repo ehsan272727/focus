@@ -26,13 +26,28 @@ export function TasksClient({ tasks }: Props) {
   );
   const [optimisticTasks, updateOptimistic] = useOptimistic(
     filteredTasks,
-    (currTasks: Task[], action: { taskId: number; updates: Partial<Task> }) =>
-      currTasks?.map((task) =>
-        task.id === action.taskId ? { ...task, ...action.updates } : task,
-      ),
+    (currTasks: Task[], action: { targetTask: Task; data: Partial<Task> }) => {
+      return currTasks?.map((task) =>
+        task.id === action.targetTask?.id ? { ...task, ...action.data } : task,
+      );
+    },
   );
 
   const [isPending, startTransition] = useTransition();
+
+  function handleTaskUpdate(task: Task, newData: Partial<Task>) {
+    startTransition(async () => {
+      updateOptimistic({ targetTask: task, data: newData });
+
+      try {
+        await updateTask({ task, newData, path: "/tasks" });
+        toast.success("UPDATED Task");
+      } catch {
+        updateOptimistic({ targetTask: task, data: task });
+        toast.error("An error happened");
+      }
+    });
+  }
 
   function handleToggleClick(task: Task, index: number) {
     startTransition(async () => {
@@ -41,8 +56,8 @@ export function TasksClient({ tasks }: Props) {
         isComplete ? new Date() : null;
 
       updateOptimistic({
-        taskId: task.id,
-        updates: {
+        targetTask: task,
+        data: {
           completed: isCompleted,
           completedAt: getCompletedAt(isCompleted),
         },
@@ -59,8 +74,8 @@ export function TasksClient({ tasks }: Props) {
         });
       } catch (error) {
         updateOptimistic({
-          taskId: task.id,
-          updates: {
+          targetTask: task,
+          data: {
             completed: !isCompleted,
             completedAt: getCompletedAt(isCompleted),
           },
@@ -122,6 +137,7 @@ export function TasksClient({ tasks }: Props) {
       <TaskFormModal
         isOpen={isModalOpen}
         task={seletedTask}
+        handleUpdate={({ task, newData }) => handleTaskUpdate(task, newData)}
         onClose={onClose}
       />
       <div>

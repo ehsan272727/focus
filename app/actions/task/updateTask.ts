@@ -2,11 +2,12 @@
 
 import { prisma } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
-import { Prisma, Task } from "@/prisma/generated/client";
+import { Task } from "@/prisma/generated/client";
+import { TaskUpdateInput } from "@/prisma/generated/models";
 
 interface Props {
   task: Task;
-  newData: Prisma.TaskUpdateInput;
+  newData: TaskUpdateInput;
   path?: string;
 }
 

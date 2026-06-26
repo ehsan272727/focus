@@ -5,7 +5,7 @@ import { Task } from "@/prisma/generated/client";
 import { Check, MoveRight } from "lucide-react";
 import { useEffect, useOptimistic, useState, useTransition } from "react";
 import Link from "next/link";
-import { toggleTaskComplete } from "@/app/actions/task";
+import { updateTask } from "@/app/actions/task";
 import toast from "react-hot-toast";
 
 interface Props {
@@ -40,12 +40,19 @@ export function TaskOverview({ userId }: Props) {
 
   function handleToggleClick(task: Task, index: number) {
     startTransition(async () => {
+      const isCompleted = !optimisticTasks[index].completed;
+      const getCompletedAt = (isComplete: boolean) =>
+        isComplete ? new Date() : null;
+
       toggleOptimistic(task.id);
 
       try {
-        await toggleTaskComplete({
-          taskId: task.id,
-          completed: !optimisticTasks[index],
+        await updateTask({
+          task,
+          newData: {
+            completed: isCompleted,
+            completedAt: getCompletedAt(isCompleted),
+          },
         });
       } catch (error) {
         toggleOptimistic(task.id);

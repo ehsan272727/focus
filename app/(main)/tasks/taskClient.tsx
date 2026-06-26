@@ -7,7 +7,7 @@ import { Plus } from "lucide-react";
 import { useMemo, useOptimistic, useState, useTransition } from "react";
 import ToggleButton from "@mui/material/ToggleButton";
 import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
-import { toggleTaskComplete } from "@/app/actions/task";
+import { updateTask } from "@/app/actions/task";
 import toast from "react-hot-toast";
 
 interface Props {
@@ -49,10 +49,13 @@ export function TasksClient({ tasks }: Props) {
       });
 
       try {
-        await toggleTaskComplete({
-          taskId: task.id,
-          completed: isCompleted,
-          completedAt: getCompletedAt(isCompleted),
+        await updateTask({
+          task,
+          newData: {
+            completed: isCompleted,
+            completedAt: getCompletedAt(isCompleted),
+          },
+          path: "/tasks",
         });
       } catch (error) {
         updateOptimistic({

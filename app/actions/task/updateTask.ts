@@ -2,19 +2,21 @@
 
 import { prisma } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
-import { Task } from "@/prisma/generated/client";
+import { Prisma, Task } from "@/prisma/generated/client";
 
-interface Data {
-  title: string;
-  description?: string;
-  dueDate: Date | null;
+interface Props {
+  task: Task;
+  newData: Prisma.TaskUpdateInput;
+  path?: string;
 }
 
-export async function updateTask(task: Task, newData: Data) {
+export async function updateTask({ task, newData, path }: Props) {
   await prisma.task.update({
     where: { id: task.id },
-    data: { ...task, ...newData },
+    data: newData,
   });
 
-  revalidatePath("/tasks");
+  if (path) {
+    revalidatePath(path);
+  }
 }

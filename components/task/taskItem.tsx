@@ -5,16 +5,9 @@ import { Check, EllipsisVertical, Pencil, Trash } from "lucide-react";
 import Button from "@mui/material/Button";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
-import {
-  MouseEvent,
-  useId,
-  useOptimistic,
-  useState,
-  useTransition,
-} from "react";
+import { MouseEvent, useId, useState } from "react";
 import { DeleteModal } from "./deleteModal";
-import { deleteTask, toggleTaskComplete } from "@/app/actions/task";
-import toast from "react-hot-toast";
+import { deleteTask } from "@/app/actions/task";
 import clsx from "clsx";
 
 const MONTHS = [
@@ -35,6 +28,7 @@ const MONTHS = [
 interface Props {
   task: Task;
   openEditForm: (task: Task) => void;
+  toggleCompleted: () => void;
 }
 
 function isToday(date: Date) {
@@ -52,18 +46,7 @@ function isTomorrow(date: Date) {
   return isToday(d1);
 }
 
-export function TaskItem({ task, openEditForm }: Props) {
-  const [optimisticTask, toggleOptimistic] = useOptimistic(
-    task,
-    (currTask: Task) => {
-      return {
-        ...currTask,
-        completed: !currTask.completed,
-      };
-    },
-  );
-  const [isPending, startTransition] = useTransition();
-
+export function TaskItem({ task, openEditForm, toggleCompleted }: Props) {
   const id = useId();
   const buttonId = `${id}-button`;
   const menuId = `${id}-menu`;
@@ -79,19 +62,6 @@ export function TaskItem({ task, openEditForm }: Props) {
       return "Tomorrow";
     }
     return `${date.getDate()} ${MONTHS[date.getMonth()]} ${date.getFullYear()}`;
-  };
-
-  const toggleComplete = () => {
-    startTransition(async () => {
-      toggleOptimistic(task);
-
-      try {
-        await toggleTaskComplete(task.id, !optimisticTask.completed, "/tasks");
-      } catch (error) {
-        toggleOptimistic(task);
-        toast.error("An error happened");
-      }
-    });
   };
 
   const handleCloseModal = () => {
@@ -121,33 +91,31 @@ export function TaskItem({ task, openEditForm }: Props) {
       )}
     >
       <button
-        onClick={toggleComplete}
+        onClick={toggleCompleted}
         className={clsx(
           "self-start flex justify-center items-center mt-1 w-6 h-6 md:w-7 md:h-7 border border-gray-400 rounded-full",
-          optimisticTask.completed && "bg-green-700",
+          task.completed && "bg-green-700",
         )}
       >
-        {optimisticTask.completed && <Check size={20} color="#ffffff" />}
+        {task.completed && <Check size={20} color="#ffffff" />}
       </button>
       <div className="flex-1 flex flex-col gap-1">
-        <div
-          className={`font-bold ${optimisticTask.completed ? "line-through" : ""}`}
-        >
+        <div className={`font-bold ${task.completed ? "line-through" : ""}`}>
           {task.title}
         </div>
         {task.description && (
           <p className="text-sm text-gray-600">{task.description}</p>
         )}
-        {task.dueDate && !optimisticTask.completed && (
+        {task.dueDate && !task.completed && (
           <div className="text-sm text-gray-600">
             {formatTime(task.dueDate)}
           </div>
         )}
-        {optimisticTask.completed && optimisticTask.completedAt && (
+        {task.completed && task.completedAt && (
           <div className="flex flex-col text-gray-600">
             <div className="text-xs">completed at</div>
             <div className="text-xs md:text-md">
-              {formatTime(optimisticTask.completedAt)}
+              {formatTime(task.completedAt)}
             </div>
           </div>
         )}

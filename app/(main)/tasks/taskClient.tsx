@@ -4,12 +4,14 @@ import { TaskFormModal } from "@/components";
 import { TaskItem } from "@/components/task/taskItem";
 import { Task } from "@/prisma/generated/client";
 import { Plus } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useMemo, useOptimistic, useState, useTransition } from "react";
 import ToggleButton from "@mui/material/ToggleButton";
 import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
+import { toggleTaskComplete } from "@/app/actions/task";
+import toast from "react-hot-toast";
 
 interface Props {
-  tasks: Task[] | null;
+  tasks: Task[];
 }
 
 type FilterOptions = "all" | "pending" | "completed";
@@ -18,15 +20,54 @@ export function TasksClient({ tasks }: Props) {
   const [seletedTask, setSelectedTask] = useState<Task | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [taskFilter, setTaskFilter] = useState<FilterOptions>("all");
-  const filteredTasks = useMemo<Task[] | null>(
+  const filteredTasks = useMemo<Task[]>(
     () => filterTasks(),
     [tasks, taskFilter],
   );
+  const [optimisticTasks, updateOptimistic] = useOptimistic(
+    filteredTasks,
+    (currTasks: Task[], action: { taskId: number; updates: Partial<Task> }) =>
+      currTasks?.map((task) =>
+        task.id === action.taskId ? { ...task, ...action.updates } : task,
+      ),
+  );
+
+  const [isPending, startTransition] = useTransition();
+
+  function handleToggleClick(task: Task, index: number) {
+    startTransition(async () => {
+      const isCompleted = !optimisticTasks[index].completed;
+      const getCompletedAt = (isComplete: boolean) =>
+        isComplete ? new Date() : null;
+
+      updateOptimistic({
+        taskId: task.id,
+        updates: {
+          completed: isCompleted,
+          completedAt: getCompletedAt(isCompleted),
+        },
+      });
+
+      try {
+        await toggleTaskComplete({
+          taskId: task.id,
+          completed: isCompleted,
+          completedAt: getCompletedAt(isCompleted),
+        });
+      } catch (error) {
+        updateOptimistic({
+          taskId: task.id,
+          updates: {
+            completed: !isCompleted,
+            completedAt: getCompletedAt(isCompleted),
+          },
+        });
+        toast.error("An error happened");
+      }
+    });
+  }
 
   function filterTasks() {
-    if (!tasks) {
-      return null;
-    }
     switch (taskFilter) {
       case "completed":
         return tasks.filter((task) => task.completed === true);
@@ -106,11 +147,15 @@ export function TasksClient({ tasks }: Props) {
           </ToggleButtonGroup>
         </div>
         <ol className="flex flex-col gap-5">
-          {filteredTasks &&
-            filteredTasks.map((task) => {
+          {optimisticTasks &&
+            optimisticTasks.map((task, index) => {
               return (
                 <li key={task.id}>
-                  <TaskItem task={task} openEditForm={handleEditForm} />
+                  <TaskItem
+                    task={task}
+                    toggleCompleted={() => handleToggleClick(task, index)}
+                    openEditForm={handleEditForm}
+                  />
                 </li>
               );
             })}

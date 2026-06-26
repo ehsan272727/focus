@@ -3,16 +3,22 @@
 import { prisma } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 
-export const toggleTaskComplete = async (
-  taskId: number,
-  taskCompleted: boolean,
-  path?: string,
-) => {
-  const completedAt = taskCompleted ? new Date() : null;
+interface Props {
+  taskId: number;
+  completed: boolean;
+  completedAt?: Date | null;
+  path?: string;
+}
 
+export const toggleTaskComplete = async ({
+  taskId,
+  completed,
+  completedAt,
+  path,
+}: Props) => {
   await prisma.task.update({
     where: { id: taskId },
-    data: { completedAt, completed: taskCompleted },
+    data: { completed, completedAt },
   });
 
   if (path) {

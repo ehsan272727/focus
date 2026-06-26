@@ -43,7 +43,10 @@ export function TaskOverview({ userId }: Props) {
       toggleOptimistic(task.id);
 
       try {
-        await toggleTaskComplete(task.id, !optimisticTasks[index].completed);
+        await toggleTaskComplete({
+          taskId: task.id,
+          completed: !optimisticTasks[index],
+        });
       } catch (error) {
         toggleOptimistic(task.id);
         fetchTasks();

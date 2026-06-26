@@ -5,12 +5,20 @@ import { Check, EllipsisVertical, Pencil, Trash } from "lucide-react";
 import Button from "@mui/material/Button";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
-import { MouseEvent, useEffect, useId, useState, useTransition } from "react";
+import {
+  MouseEvent,
+  useEffect,
+  useId,
+  useOptimistic,
+  useState,
+  useTransition,
+} from "react";
 import { DeleteModal } from "./deleteModal";
 import { deleteHabit, toggleHabitLog } from "@/app/actions/habit";
 import { getHabitLogs } from "@/app/actions/habit";
 import CircularProgress from "@mui/material/CircularProgress";
 import { LogDayPicker } from "./logDayPicker";
+import toast from "react-hot-toast";
 
 interface Props {
   habit: Habit;
@@ -23,11 +31,16 @@ export function HabitItem({ habit, openEditForm }: Props) {
   const menuId = `${id}-menu`;
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const isMenuOpen = Boolean(anchorEl);
-
   const [isConfirmModalOpen, setIsConfirmModalOpen] = useState<boolean>(false);
 
   const [habitLogs, setHabitLogs] = useState<HabitLog[]>([]);
-  const lastLog = habitLogs.length > 0 ? habitLogs.at(-1) : false;
+  const [optimisticLogs, updateOptimistic] = useOptimistic(
+    habitLogs,
+    (currLogs: HabitLog[], updatedLog: HabitLog) =>
+      currLogs.map((log) => (log.id === updatedLog.id ? updatedLog : log)),
+  );
+
+  const lastLog = optimisticLogs.length > 0 ? optimisticLogs.at(-1) : false;
 
   const [isTransitioning, startTransition] = useTransition();
 
@@ -35,7 +48,14 @@ export function HabitItem({ habit, openEditForm }: Props) {
 
   const handleToggleLog = (log: HabitLog) => {
     startTransition(async () => {
-      await toggleHabitLog(log);
+      updateOptimistic({ ...log, completed: !log.completed });
+      try {
+        await toggleHabitLog(log);
+        toast.success("Habit Updated");
+      } catch (error) {
+        updateOptimistic({ ...log, completed: log.completed });
+        toast.error("An error happened");
+      }
     });
   };
 
@@ -175,20 +195,11 @@ export function HabitItem({ habit, openEditForm }: Props) {
         {habit.frequency === "CUSTOM" && (
           <div className="flex flex-col gap-2">
             <p className="font-bold text-primary">Every</p>
-            {!isPending ? (
-              habit.frequency === "CUSTOM" && (
-                <LogDayPicker
-                  logs={habitLogs}
-                  handleDaySelect={handleToggleLog}
-                />
-              )
-            ) : (
-              <div className="w-9 h-9">
-                <CircularProgress
-                  aria-label="updating log"
-                  className="w-10! h-10! md:w-12! md:h-12!"
-                />
-              </div>
+            {habit.frequency === "CUSTOM" && (
+              <LogDayPicker
+                logs={optimisticLogs}
+                handleDaySelect={handleToggleLog}
+              />
             )}
           </div>
         )}

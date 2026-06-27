@@ -8,6 +8,7 @@ import theme from "@/app/theme";
 import { Toaster } from "react-hot-toast";
 import { auth } from "@/lib/auth";
 import { SignOptions } from "@/components";
+import Providers from "./providers";
 
 const roboto = Roboto({
   weight: ["300", "400", "500", "700"],
@@ -33,9 +34,11 @@ export default async function RootLayout({
                   position: "top-center",
                 }}
               />
-              <main className="w-full p-2 pb-20">
-                {session ? children : <SignOptions />}
-              </main>
+              <Providers>
+                <main className="w-full p-2 pb-20">
+                  {session ? children : <SignOptions />}
+                </main>
+              </Providers>
               <Navbar />
             </ThemeProvider>
           </AppRouterCacheProvider>

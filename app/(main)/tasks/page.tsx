@@ -1,24 +1,27 @@
 import { auth } from "@/lib/auth";
-import { prisma } from "@/lib/prisma";
 import { TasksClient } from "./taskClient";
-import { Task } from "@/prisma/generated/client";
+import {
+  dehydrate,
+  HydrationBoundary,
+  QueryClient,
+} from "@tanstack/react-query";
+import { getTasks } from "@/app/actions/task";
 
 export default async function Tasks() {
   const session = await auth();
 
-  let tasks: Task[] = [];
-  if (session) {
-    tasks = await prisma.task.findMany({
-      where: {
-        userId: session?.user?.id,
-      },
-      orderBy: {
-        dueDate: "asc",
-      },
-    });
-  }
+  const queryClient = new QueryClient();
+
+  await queryClient.prefetchQuery({
+    queryKey: ["tasks"],
+    queryFn: getTasks,
+  });
 
   if (session) {
-    return <TasksClient tasks={tasks} />;
+    return (
+      <HydrationBoundary state={dehydrate(queryClient)}>
+        <TasksClient />
+      </HydrationBoundary>
+    );
   }
 }

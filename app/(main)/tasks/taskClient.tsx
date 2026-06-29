@@ -7,16 +7,27 @@ import { Plus } from "lucide-react";
 import { useMemo, useOptimistic, useState, useTransition } from "react";
 import ToggleButton from "@mui/material/ToggleButton";
 import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
-import { updateTask } from "@/app/actions/task";
+import { getTasks, updateTask } from "@/app/actions/task";
 import toast from "react-hot-toast";
-
-interface Props {
-  tasks: Task[];
-}
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 type FilterOptions = "all" | "pending" | "completed";
 
-export function TasksClient({ tasks }: Props) {
+export function TasksClient() {
+  const { data: tasks = [] } = useQuery({
+    queryKey: ["tasks"],
+    queryFn: getTasks,
+  });
+
+  const queryClient = useQueryClient();
+  const toggleMutation = useMutation({
+    mutationFn: updateTask,
+
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["tasks"] });
+    },
+    onMutate: () => {},
+  });
   const [seletedTask, setSelectedTask] = useState<Task | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [taskFilter, setTaskFilter] = useState<FilterOptions>("all");
